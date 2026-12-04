@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rezero Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&display=swap" rel="stylesheet"/>
+    <style>
+        *  {
+         transition: all 0.4s ease;
+         font-family: 'cinzel', sans-serif;
+         margin: 0;
+         padding: 0;
+         scroll-behavior: smooth;
+         overflow: hidden;
+         place-items: center;
+         justify-items: center;
+        }
+        #mainMenu, #screenForUse, #screenForUse::before {
+         background: black;
+         color: white;
+         position: fixed;
+         top: 50%;
+         left: 50%;
+         transform: translate(-50%, -50%);
+         height: 100%;
+         width: 100%;
+        }
+        #mainMenu {
+            display: flex;
+            flex-direction: column;
+            isolation: isolate;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 30px;
+            background: linear-gradient(90deg, black, black,transparent), url('https://file.garden/aq_0Fg8cibtOL7XF/REZERO/subaruPlaceholder.gif') center / cover no-repeat;
+            z-index: 3;
+        }
+        #screenForUse {
+            display: grid;
+            z-index: 100;
+            background: radial-gradient(circle, rgb(46, 46, 46) 30%, black, black, black);
+        }
+        #screenForUse::before {
+            transform: none;
+            content: '';
+            opacity: 0.08;
+            z-index: 101;
+            inset: 0;
+            background-image: repeating-radial-gradient(circle at 17% 32%, white, black 0.00085px);
+            background-position: center;
+            animation: static 1s infinite linear;
+        }
+        .screenTexts, #Instructions {
+            position: relative;
+            font-family: 'Cinzel', sans-serif;
+            font-size: 30px;
+            color: white;
+            text-shadow: 2px 0px black, -2px 0px black, 0px 2px black, 0px -2px black;
+            animation: fading 1.5s infinite;
+        }
+        #Instructions {
+            animation: none;
+            display: inline-flex;
+            position: fixed;
+            font-size: 12px;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 10px 10px;
+            border-radius: 10px;
+            border: white 2px solid;
+            background: black;
+        }
+        .mainMenuButtons {
+            padding: 10px;
+            position: relative;
+            cursor: pointer;
+            background: none;
+            overflow: visible;
+            border: none;
+            font-size: 28px;
+            margin-left: 70px;
+            justify-self: left;
+            color: white;
+        }
+        .mainButtonsBG:hover .mainMenuButtons, .mainButtonsBG-PseudoHover .mainMenuButtons {
+            margin-left: 100px;
+            color: black;
+            font-size: 34px;
+            font-weight: 600;
+            transform: skewX(-10deg);
+        }
+        .mainButtonsBG-PseudoHover {
+            width: 100%;
+            cursor: pointer;
+            height: max-content;
+        }
+        .mainButtonsBG {
+            background: transparent;
+            width: 100%;
+            cursor: pointer;
+            height: max-content;
+        }
+        .mainButtonsBG:hover, .mainButtonsBG-PseudoHover {
+            background: purple;
+            mix-blend-mode:screen;
+        }
+        .mainButtonsBG:hover + .mainButtonsBG .mainMenuButtons, .mainButtonsBG:has(+ .mainButtonsBG:hover) .mainMenuButtons{
+            transform: skewX(-5deg);
+            margin-left: 85px;
+        }
+        .mainButtonsBG-PseudoHover + .mainButtonsBG .mainMenuButtons, .mainButtonsBG:has(+ .mainButtonsBG-PseudoHover) .mainMenuButtons {
+            transform: skewX(-5deg);
+            margin-left: 85px;
+        }
+        #mainMenu:has(.mainButtonsBG:hover) .mainButtonsBG:not(:hover),
+        #mainMenu:has(.mainButtonsBG-PseudoHover) .mainButtonsBG:not(-Pseudohover) {
+            filter: blur(1px);
+        }
+        .mainMenuButtons[data-tooltip]::after {
+            opacity: 0;
+            transition: all 0.4s ease;
+            position: absolute;
+            font-size: 18px;
+            width: max-content;
+            height: max-content;
+            padding: 10px 10px;
+            left: calc(100% + 10px);
+            border-radius: 10px;
+            color: white;
+            background: black;
+            border: 2px solid white;
+            outline: 2px solid black;
+            inset: 0;
+            margin: 10px;
+            content: attr(data-tooltip);
+        }
+        .mainButtonsBG:hover .mainMenuButtons[data-tooltip]::after {
+            content: attr(data-tooltip);
+            transition-delay: 0.6s;
+            opacity: 1;
+            left: calc(100% + 10px);
+            text-decoration: underline solid transparent!important;
+        }
+        .mainButtonsBG-PseudoHover .mainMenuButtons[data-tooltip]::after {
+            content: attr(data-tooltip);
+            transition-delay: 0.6s;
+            opacity: 1;
+            left: calc(100% + 10px);
+            text-decoration: underline solid transparent!important;
+        }
+        @keyframes static {
+            from {background-size: 100% 100%;}
+            to {background-size: 200% 200%;}
+        }
+        @keyframes fading {
+            from {opacity: 0.25;}
+            50% {opacity: 1;}
+            to {opacity: 0.25;}
+        }
+        .keyboard1 {
+            display: inline-flex!important;
+            font-family: 'Courier New', Courier, monospace;
+            background: linear-gradient(0deg,rgb(85, 90, 105), rgb(56, 54, 92));
+            border: rgb(85, 90, 105) 3px solid;
+            color: white;
+            font-size: 34px;
+            padding: 5px 10px;
+            place-content: center;
+            justify-content: center;
+            margin: 10px;
+            border-radius: 10px;
+            transform: rotateX(30deg);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- avisos, animações etc -->
+    <div id="screenForUse" onclick="SFUclose()">
+       <p class="screenTexts" style="align-self: last baseline;">TUDO que voce ver aqui é temporario e so placeholder. <br> <br> CLIQUE EM QUALQUER LUGAR
+       </p>
+    </div>
+
+    <!-- menu principal -->
+    <div id="mainMenu">
+        <div class="mainButtonsBG" id="AccessBT1"><button data-tooltip="Conheça mais sobre mim" class="mainMenuButtons">SOBRE MIM</button></div>
+        <div class="mainButtonsBG" id="AccessBT2"><button data-tooltip="Veja minhas atividades" class="mainMenuButtons">MATERIAS</button></div>
+        <div class="mainButtonsBG" id="AccessBT3"><button data-tooltip="Ajuste preferências" class="mainMenuButtons">CONFIGURAÇÕES</button></div>
+        <div class="mainButtonsBG" id="AccessBT4"><button data-tooltip="Sair do Portfolio" class="mainMenuButtons">SAIR</button></div>
+        <p id="Instructions">
+           <span class="keyboard1">&DownArrow;</span> Para descer
+           <span class="keyboard1">&UpArrow;</span> Para subir
+        </p>
+    </div>
+
+    <script>
+      const screenForUse = document.getElementById('screenForUse');
+      const mainMenu = document.getElementById('mainMenu');
+      const AccessBT1 = document.getElementById('AccessBT1');
+      const AccessBT2 = document.getElementById('AccessBT2');
+      const AccessBT3 = document.getElementById('AccessBT3');
+      const AccessBT4 = document.getElementById('AccessBT4');
+      const mainButtonsBG = document.getElementsByClassName('mainButtonsBG');
+      
+      function SFUclose() {
+        screenForUse.style.opacity = '0';
+        setTimeout(() => {screenForUse.style.display = 'none';}, 400);
+      }
+      let m = 0;
+      
+      Array.from(mainButtonsBG).forEach((BGs) => {
+         BGs.addEventListener('mouseover', () => {
+        m = 0;
+        AccessBT1.className = 'mainButtonsBG';
+         AccessBT2.className = 'mainButtonsBG';
+         AccessBT3.className = 'mainButtonsBG';
+         AccessBT4.className = 'mainButtonsBG';
+         });
+      });
+
+      addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown') {
+            m++
+            AccessBT1.className = 'mainButtonsBG';
+         AccessBT2.className = 'mainButtonsBG';
+         AccessBT3.className = 'mainButtonsBG';
+         AccessBT4.className = 'mainButtonsBG';
+            if (m < 5) {
+         const currentPseudo = document.getElementById(`AccessBT${m}`);
+         currentPseudo.className = 'mainButtonsBG-PseudoHover';} 
+         else if (m >= 5) {m = 0; const currentPseudo = document.getElementById(`AccessBT${m}`);
+         currentPseudo.className = 'mainButtonsBG-PseudoHover';}
+        }
+        else if (e.key === 'ArrowUp') {
+            m--
+            AccessBT1.className = 'mainButtonsBG';
+         AccessBT2.className = 'mainButtonsBG';
+         AccessBT3.className = 'mainButtonsBG';
+         AccessBT4.className = 'mainButtonsBG';
+            if (m > 0) {
+         const currentPseudo = document.getElementById(`AccessBT${m}`);
+         currentPseudo.className = 'mainButtonsBG-PseudoHover';} 
+         else if (m <= 0) {m = 5; const currentPseudo = document.getElementById(`AccessBT${m}`);
+         currentPseudo.className = 'mainButtonsBG-PseudoHover';}
+        }
+      });
+    </script>
+</body>
+<html>

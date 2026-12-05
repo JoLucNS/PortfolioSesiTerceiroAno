@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rezero Portfolio</title>
+    <title>Rezero PORTFÓLIO</title>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&display=swap" rel="stylesheet"/>
     <style>
         *  {
@@ -51,7 +51,7 @@
             background-position: center;
             animation: static 1s infinite linear;
         }
-        .screenTexts, #Instructions {
+        .screenTexts, #Instructions, #showCurrent {
             position: relative;
             font-family: 'Cinzel', sans-serif;
             font-size: 30px;
@@ -59,20 +59,28 @@
             text-shadow: 2px 0px black, -2px 0px black, 0px 2px black, 0px -2px black;
             animation: fading 1.5s infinite;
         }
-        #Instructions {
+        #Instructions, #showCurrent {
             animation: none;
             display: inline-flex;
             position: fixed;
             font-size: 12px;
+            color: white;
             bottom: 24px;
             left: 50%;
             transform: translateX(-50%);
-            padding: 10px 10px;
             border-radius: 10px;
-            border: white 2px solid;
-            background: black;
         }
-        .mainMenuButtons {
+        #showCurrent {
+            padding: 10px 10px;
+            font-size: 25px;
+            top: 24px;
+            bottom: auto;
+            border: 2px solid rgb(126, 126, 126);
+            box-shadow: 0 0 4px 1px black, 0 0 2px 0 black;
+            background: radial-gradient(circle, rgba(44, 44, 44, 0.3), #68686880, rgb(75, 75, 75));
+        }
+        .mainMenuButtons, .mainButtonsBG::before, .mainButtonsBG-PseudoHover::before {
+            text-shadow: 0 0 4px black, 0 0 4px black, 0 0 4px black;
             padding: 10px;
             position: relative;
             cursor: pointer;
@@ -87,7 +95,8 @@
         .mainButtonsBG:hover .mainMenuButtons, .mainButtonsBG-PseudoHover .mainMenuButtons {
             margin-left: 100px;
             color: black;
-            font-size: 34px;
+            text-shadow: none;
+            font-size: 54px;
             font-weight: 600;
             transform: skewX(-10deg);
         }
@@ -96,26 +105,62 @@
             cursor: pointer;
             height: max-content;
         }
-        .mainButtonsBG {
-            background: transparent;
+        .mainButtonsBG, .mainButtonsBG-PseudoHover {
+            position: relative;
             width: 100%;
             cursor: pointer;
+            background-repeat: no-repeat;
+            background-size: 1% 100%;
+            background-image: linear-gradient(90deg, transparent, orange, orange, orange, orange, transparent, transparent);
             height: max-content;
+            transition: background-size 0.4s ease;
         }
         .mainButtonsBG:hover, .mainButtonsBG-PseudoHover {
-            background: purple;
+            background-size: 100% 100%;
             mix-blend-mode:screen;
         }
+        .mainButtonsBG::before, .mainButtonsBG-PseudoHover::before{
+            content: attr(name) "   " attr(name) "   ";
+            transition: all 0.4s ease;
+            white-space: nowrap;
+            margin-left: 0;
+            place-self: center;
+            justify-self: center;
+            width: max-content;
+            filter: blur(1.5px);
+            position: fixed;
+            padding: 0;
+            pointer-events: none;
+            transform: skewX(-10deg);
+            background: black;
+            color: black;
+            background-clip: text;
+            -webkit-background-clip: text;
+            height: fit-content;
+            text-shadow: none;
+            opacity: 0;
+        }
+        .mainButtonsBG:hover::before, .mainButtonsBG-PseudoHover::before {
+            opacity: 0.4;
+            animation: slide 10s linear infinite;
+        }
+        @keyframes slide {
+            from {transform: skewX(-10deg) translateX(50%)}
+            to {transform: skewX(-10deg)}
+        }
+        
         .mainButtonsBG:hover + .mainButtonsBG .mainMenuButtons, .mainButtonsBG:has(+ .mainButtonsBG:hover) .mainMenuButtons{
             transform: skewX(-5deg);
+            font-size: 30px;
             margin-left: 85px;
         }
         .mainButtonsBG-PseudoHover + .mainButtonsBG .mainMenuButtons, .mainButtonsBG:has(+ .mainButtonsBG-PseudoHover) .mainMenuButtons {
             transform: skewX(-5deg);
+            font-size: 30px;
             margin-left: 85px;
         }
         #mainMenu:has(.mainButtonsBG:hover) .mainButtonsBG:not(:hover),
-        #mainMenu:has(.mainButtonsBG-PseudoHover) .mainButtonsBG:not(-Pseudohover) {
+        #mainMenu:has(.mainButtonsBG-PseudoHover) .mainButtonsBG:not(.mainButtonsBG-PseudoHover) {
             filter: blur(1px);
         }
         .mainMenuButtons[data-tooltip]::after {
@@ -126,29 +171,28 @@
             width: max-content;
             height: max-content;
             padding: 10px 10px;
-            left: calc(100% + 10px);
+            left: calc(100% + 120px);
             border-radius: 10px;
             color: white;
-            background: black;
-            border: 2px solid white;
-            outline: 2px solid black;
+            padding: 20px 10px;
+            background: linear-gradient(0deg,rgb(85, 90, 105), rgb(56, 54, 92));
+            border: rgb(85, 90, 105) 3px solid;
+            color: white;
             inset: 0;
             margin: 10px;
-            content: attr(data-tooltip);
+            content: '↰';
         }
         .mainButtonsBG:hover .mainMenuButtons[data-tooltip]::after {
-            content: attr(data-tooltip);
+            content: '↰';
             transition-delay: 0.6s;
             opacity: 1;
-            left: calc(100% + 10px);
-            text-decoration: underline solid transparent!important;
+            left: calc(100% + 10px);;
         }
         .mainButtonsBG-PseudoHover .mainMenuButtons[data-tooltip]::after {
-            content: attr(data-tooltip);
+            content: '↰';
             transition-delay: 0.6s;
             opacity: 1;
             left: calc(100% + 10px);
-            text-decoration: underline solid transparent!important;
         }
         @keyframes static {
             from {background-size: 100% 100%;}
@@ -179,16 +223,28 @@
 
     <!-- avisos, animações etc -->
     <div id="screenForUse" onclick="SFUclose()">
-       <p class="screenTexts" style="align-self: last baseline;">TUDO que voce ver aqui é temporario e so placeholder. <br> <br> CLIQUE EM QUALQUER LUGAR
+       <p class="screenTexts" style="align-self: last baseline;">TUDO que voce ver aqui é temporario, e é so placeholder. <br> <br> CLIQUE EM QUALQUER LUGAR
        </p>
     </div>
 
-    <!-- menu principal -->
+    <!-- menu principal, desculpa pelos nomes gigantes KKKKK ta uma bagunça -->
     <div id="mainMenu">
-        <div class="mainButtonsBG" id="AccessBT1"><button data-tooltip="Conheça mais sobre mim" class="mainMenuButtons">SOBRE MIM</button></div>
-        <div class="mainButtonsBG" id="AccessBT2"><button data-tooltip="Veja minhas atividades" class="mainMenuButtons">MATERIAS</button></div>
-        <div class="mainButtonsBG" id="AccessBT3"><button data-tooltip="Ajuste preferências" class="mainMenuButtons">CONFIGURAÇÕES</button></div>
-        <div class="mainButtonsBG" id="AccessBT4"><button data-tooltip="Sair do Portfolio" class="mainMenuButtons">SAIR</button></div>
+        <p id="showCurrent">PORTFÓLIO</p>
+        <div class="mainButtonsBG" 
+        name="SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM"
+         id="AccessBT1"><button data-tooltip="Conheça mais sobre mim" class="mainMenuButtons">SOBRE MIM</button></div>
+
+        <div class="mainButtonsBG"
+        name="MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS"
+        id="AccessBT2"><button data-tooltip="Veja minhas atividades" class="mainMenuButtons">MATÉRIAS</button></div>
+
+        <div class="mainButtonsBG"
+        name="CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES"
+        id="AccessBT3"><button data-tooltip="Ajuste preferências" class="mainMenuButtons">CONFIGURAÇÕES</button></div>
+
+        <div class="mainButtonsBG"
+        name="SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR "
+        id="AccessBT4"><button data-tooltip="Sair do PORTFÓLIO" class="mainMenuButtons">SAIR</button></div>
         <p id="Instructions">
            <span class="keyboard1">&DownArrow;</span> Para descer
            <span class="keyboard1">&UpArrow;</span> Para subir
@@ -203,6 +259,10 @@
       const AccessBT3 = document.getElementById('AccessBT3');
       const AccessBT4 = document.getElementById('AccessBT4');
       const mainButtonsBG = document.getElementsByClassName('mainButtonsBG');
+      const showCurrent = document.getElementById('showCurrent');
+      
+      /* nome longo kkkkkk mas plmns ta na cara oq faz */
+      let mouseOnMainMenuButtons = false
       
       function SFUclose() {
         screenForUse.style.opacity = '0';
@@ -212,11 +272,23 @@
       
       Array.from(mainButtonsBG).forEach((BGs) => {
          BGs.addEventListener('mouseover', () => {
-        m = 0;
-        AccessBT1.className = 'mainButtonsBG';
+            mouseOnMainMenuButtons = true;
+         m = 0;
+         AccessBT1.className = 'mainButtonsBG';
          AccessBT2.className = 'mainButtonsBG';
          AccessBT3.className = 'mainButtonsBG';
          AccessBT4.className = 'mainButtonsBG';
+         showCurrent.textContent = BGs.querySelector('.mainMenuButtons').dataset.tooltip;
+         });
+         BGs.addEventListener('mouseleave', () => {
+            mouseOnMainMenuButtons = false;
+            setTimeout(() => {
+                if (!mouseOnMainMenuButtons && showCurrent.textContent !== 'PORTFÓLIO'){
+                    showCurrent.style.color = 'transparent';
+                    showCurrent.style.textShadow = 'none';
+            setTimeout(() => {showCurrent.textContent = 'PORTFÓLIO'; 
+            showCurrent.style.textShadow = '2px 0px black, -2px 0px black, 0px 2px black, 0px -2px black';
+            showCurrent.style.color = 'white'}, 400);}}, 2000);
          });
       });
 
@@ -229,9 +301,17 @@
          AccessBT4.className = 'mainButtonsBG';
             if (m < 5) {
          const currentPseudo = document.getElementById(`AccessBT${m}`);
-         currentPseudo.className = 'mainButtonsBG-PseudoHover';} 
-         else if (m >= 5) {m = 0; const currentPseudo = document.getElementById(`AccessBT${m}`);
-         currentPseudo.className = 'mainButtonsBG-PseudoHover';}
+         currentPseudo.className = 'mainButtonsBG-PseudoHover';
+        showCurrent.textContent = currentPseudo.querySelector('.mainMenuButtons').dataset.tooltip} 
+         else if (m >= 5) {m = 0;
+         setTimeout(() => {
+                if (m === 0 && showCurrent.textContent !== 'PORTFÓLIO'){
+                    showCurrent.style.color = 'transparent';
+                    showCurrent.style.textShadow = 'none';
+            setTimeout(() => {showCurrent.textContent = 'PORTFÓLIO'; 
+            showCurrent.style.textShadow = '2px 0px black, -2px 0px black, 0px 2px black, 0px -2px black';
+            showCurrent.style.color = 'white'}, 400);}}, 2000);
+         }
         }
         else if (e.key === 'ArrowUp') {
             m--
@@ -241,9 +321,16 @@
          AccessBT4.className = 'mainButtonsBG';
             if (m > 0) {
          const currentPseudo = document.getElementById(`AccessBT${m}`);
-         currentPseudo.className = 'mainButtonsBG-PseudoHover';} 
-         else if (m <= 0) {m = 5; const currentPseudo = document.getElementById(`AccessBT${m}`);
-         currentPseudo.className = 'mainButtonsBG-PseudoHover';}
+         currentPseudo.className = 'mainButtonsBG-PseudoHover';
+        showCurrent.textContent = currentPseudo.querySelector('.mainMenuButtons').dataset.tooltip} 
+         else if (m <= 0) {m = 5;
+        setTimeout(() => {
+                if (m === 5 && showCurrent.textContent !== 'PORTFÓLIO') {
+                    showCurrent.style.color = 'transparent';
+                    showCurrent.style.textShadow = 'none';
+            setTimeout(() => {showCurrent.textContent = 'PORTFÓLIO'; 
+            showCurrent.style.textShadow = '2px 0px black, -2px 0px black, 0px 2px black, 0px -2px black';
+            showCurrent.style.color = 'white'}, 400);}}, 2000);}
         }
       });
     </script>

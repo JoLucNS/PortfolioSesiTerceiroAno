@@ -131,14 +131,13 @@
             transition: all 0.4s ease;
             white-space: nowrap;
             margin-left: 0;
-            place-self: center;
-            justify-self: center;
+            top: 50%;
             pointer-events: none;
             width: max-content;
             filter: blur(1.5px);
-            position: fixed;
+            position: absolute;
             pointer-events: none;
-            transform: skewX(-10deg);
+            transform: skewX(-10deg) translate(-50%, -50%);
             background: black;
             padding: 10px 10px;
             color: orange;
@@ -148,11 +147,11 @@
         }
         .mainButtonsBG:hover::before, .mainButtonsBG:focus-within::before, .mainButtonsBG-PseudoHover::before {
             opacity: 0.4;
-            animation: slide 1s linear infinite;
+            animation: slide 10s linear infinite;
         }
         @keyframes slide {
-            from {transform: skewX(-10deg) translateX(160px)}
-            to {transform: skewX(-10deg)}
+            from {transform: skewX(-10deg)  translate(-50%, -50%);}
+            to {transform: skewX(-10deg)  translate(0%, -50%);}
         }
         
         .mainButtonsBG:hover + .mainButtonsBG .mainMenuButtons, .mainButtonsBG:has(+ .mainButtonsBG:hover) .mainMenuButtons{

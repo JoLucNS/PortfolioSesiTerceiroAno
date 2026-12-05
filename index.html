@@ -41,16 +41,6 @@
             z-index: 100;
             background: radial-gradient(circle, rgb(46, 46, 46) 30%, black, black, black);
         }
-        #screenForUse::before {
-            transform: none;
-            content: '';
-            opacity: 0.08;
-            z-index: 101;
-            inset: 0;
-            background-image: repeating-radial-gradient(circle at 17% 32%, white, black 0.00085px);
-            background-position: center;
-            animation: static 1s infinite linear;
-        }
         .screenTexts, #Instructions, #showCurrent {
             position: relative;
             font-family: 'Cinzel', sans-serif;
@@ -207,10 +197,6 @@
             transition-delay: 0.6s;
             opacity: 1;
             left: calc(100% + 10px);
-        }
-        @keyframes static {
-            from {background-size: 100% 100%;}
-            to {background-size: 200% 200%;}
         }
         @keyframes fading {
             from {opacity: 0.25;}

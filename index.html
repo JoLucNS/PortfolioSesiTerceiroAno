@@ -133,6 +133,7 @@
             margin-left: 0;
             place-self: center;
             justify-self: center;
+            pointer-events: none;
             width: max-content;
             filter: blur(1.5px);
             position: fixed;
@@ -145,7 +146,7 @@
             text-shadow: none;
             opacity: 0;
         }
-        .mainButtonsBG:hover::before, .mainButtonsBG-PseudoHover::before {
+        .mainButtonsBG:hover::before, .mainButtonsBG:focus-within::before, .mainButtonsBG-PseudoHover::before {
             opacity: 0.4;
             animation: slide 10s linear infinite;
         }

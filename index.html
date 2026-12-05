@@ -119,7 +119,7 @@
             background-size: 1% 100%;
             background-image: linear-gradient(90deg, transparent, orange, orange, orange, orange, transparent, transparent);
             height: max-content;
-            transition: background-size 0.4s ease;
+            transition: background-size 0.4s ease, opacity 0.4s ease;
         }
         .mainButtonsBG:hover, .mainButtonsBG-PseudoHover {
             background-size: 100% 100%;
@@ -166,7 +166,7 @@
         }
         #mainMenu:has(.mainButtonsBG:hover) .mainButtonsBG:not(:hover),
         #mainMenu:has(.mainButtonsBG-PseudoHover) .mainButtonsBG:not(.mainButtonsBG-PseudoHover) {
-            filter: blur(1px);
+            opacity: 0.5;
         }
         .mainMenuButtons[data-tooltip]::after {
             opacity: 0;

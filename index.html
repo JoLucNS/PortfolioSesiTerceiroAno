@@ -71,13 +71,29 @@
             border-radius: 10px;
         }
         #showCurrent {
-            padding: 10px 10px;
+            padding: 10px 60px;
             font-size: 25px;
+            font-weight: 600;
             top: 24px;
+            z-index: 50;
             bottom: auto;
-            border: 2px solid rgb(126, 126, 126);
-            box-shadow: 0 0 4px 1px black, 0 0 2px 0 black;
-            background: radial-gradient(circle, rgba(44, 44, 44, 0.3), #68686880, rgb(75, 75, 75));
+            border: 2px solid transparent;
+            mix-blend-mode: screen;
+            border-image: linear-gradient(90deg, transparent, white, white, white, white, transparent) 1;
+            color: white;
+            background: linear-gradient(90deg, transparent, orange, orange, orange, orange, transparent);
+        }
+        #showCurrent::before {
+            content: '';
+            inset: 0;
+            z-index: -1;
+            height: 60%;
+            width: 100%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            position: absolute;
+            background: linear-gradient(90deg, transparent, rgb(0,0,0,0.4), rgb(0,0,0,0.4), transparent);
         }
         .mainMenuButtons, .mainButtonsBG::before, .mainButtonsBG-PseudoHover::before {
             text-shadow: 0 0 4px black, 0 0 4px black, 0 0 4px black;
@@ -94,8 +110,7 @@
         }
         .mainButtonsBG:hover .mainMenuButtons, .mainButtonsBG-PseudoHover .mainMenuButtons {
             margin-left: 100px;
-            color: black;
-            text-shadow: none;
+            color: white;
             font-size: 54px;
             font-weight: 600;
             transform: skewX(-10deg);
@@ -109,6 +124,7 @@
             position: relative;
             width: 100%;
             cursor: pointer;
+            border: 2px solid transparent;
             background-repeat: no-repeat;
             background-size: 1% 100%;
             background-image: linear-gradient(90deg, transparent, orange, orange, orange, orange, transparent, transparent);
@@ -117,6 +133,7 @@
         }
         .mainButtonsBG:hover, .mainButtonsBG-PseudoHover {
             background-size: 100% 100%;
+            border-image: linear-gradient(90deg, transparent, white, white, white, white, transparent, transparent) 1;
             mix-blend-mode:screen;
         }
         .mainButtonsBG::before, .mainButtonsBG-PseudoHover::before{
@@ -129,13 +146,11 @@
             width: max-content;
             filter: blur(1.5px);
             position: fixed;
-            padding: 0;
             pointer-events: none;
             transform: skewX(-10deg);
             background: black;
-            color: black;
-            background-clip: text;
-            -webkit-background-clip: text;
+            padding: 10px 10px;
+            color: orange;
             height: fit-content;
             text-shadow: none;
             opacity: 0;
@@ -244,7 +259,7 @@
 
         <div class="mainButtonsBG"
         name="SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR "
-        id="AccessBT4"><button data-tooltip="Sair do PORTFÓLIO" class="mainMenuButtons">SAIR</button></div>
+        id="AccessBT4"><button data-tooltip="Sair do portfólio" class="mainMenuButtons">SAIR</button></div>
         <p id="Instructions">
            <span class="keyboard1">&DownArrow;</span> Para descer
            <span class="keyboard1">&UpArrow;</span> Para subir

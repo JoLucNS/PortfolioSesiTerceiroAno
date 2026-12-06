@@ -9,3 +9,11 @@ Adicionei uma quantidade consideravel de coisas, mas nada acessivel ainda. \
 Hoje, eu: 
  - Adicionei um texto na parte superior da tela, que explica o que o botão que você selecionou faz;
  - Dei mais estilo aos botões, e mudei eles de roxo pra laranja (combina mais com o subaru, e minha mãe gostou mais).
+
+# Dia 6/12/2026
+Adicionei o Sobre Mim hoje, mas tá mais pra um teste. \
+Hoje, eu: 
+ - Mudei a corzinha de fundo quando você seleciona um texto;
+ - Dei uma ajeitada no codigo, pois tinham elementos um pouco bagunçados;
+ - Adicionei efeitos sonoros (esse demorou um pouco pq no capcut a seleção de sons de lá é meio brega ent eu tive que juntar uns sons com outros).
+Isso é tudo que eu me lembro do topo da minha cabeça.

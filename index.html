@@ -16,7 +16,7 @@
          place-items: center;
          justify-items: center;
         }
-        #mainMenu, #screenForUse, #screenForUse::before {
+        #mainMenu, #screenForUse, #screenForUse::before, #SobreMimPopUp {
          background: black;
          color: white;
          position: fixed;
@@ -26,6 +26,31 @@
          height: 100%;
          width: 100%;
         }
+        #SobreMimPopUp {
+            z-index: 5;
+            height: 95%;
+            width: 95%;
+            border: 2px solid transparent;
+            border-image: linear-gradient(45deg, white, white, transparent, white, white) 1;
+            display: none;
+            flex-direction: column;
+            overflow-y: scroll;
+            scrollbar-width: thin;
+            scrollbar-color: rgb(255,255,255, 0.4) transparent;
+        }
+        #SobreMimPopUp p {
+            margin: 10px;
+            font-size: 18px;
+        }
+        #SobreMimPopUp h1 {
+            margin: 10px;
+            padding: 10px 60px;
+            font-size: 26px;
+            border: 2px solid transparent;
+            border-image: linear-gradient(90deg, transparent, white, white, white, white, transparent) 1;
+            background: linear-gradient(90deg, transparent, orange, orange, orange, orange, transparent);
+            text-shadow: 2px 0px black, -2px 0px black, 0px 2px black, 0px -2px black;
+        }
         #mainMenu {
             display: flex;
             flex-direction: column;
@@ -33,7 +58,7 @@
             align-items: flex-start;
             justify-content: center;
             gap: 30px;
-            background: linear-gradient(90deg, black, black,transparent), url('https://file.garden/aq_0Fg8cibtOL7XF/REZERO/subaruPlaceholder.gif') center / cover no-repeat;
+            background: linear-gradient(90deg,black, black, transparent), url('https://file.garden/aq_0Fg8cibtOL7XF/REZERO/subaruPlaceholder.gif') center / cover no-repeat;
             z-index: 3;
         }
         #screenForUse {
@@ -203,6 +228,19 @@
             50% {opacity: 1;}
             to {opacity: 0.25;}
         }
+        .usualButton {
+            position: relative;
+            background: black;
+            border: 2px solid white;
+            border-image: linear-gradient(45deg, white, white, transparent, white, white) 1;
+            mix-blend-mode: screen;
+            padding: 10px 20px;
+            color: white;
+        }
+        .usualButton:hover {
+            background: #FFA50090;
+            border: white 2px solid;
+        }
         .keyboard1 {
             display: inline-flex!important;
             font-family: 'Courier New', Courier, monospace;
@@ -232,7 +270,7 @@
         <p id="showCurrent">PORTFÓLIO</p>
         <div class="mainButtonsBG" 
         name="SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM"
-         id="AccessBT1"><button data-tooltip="Conheça mais sobre mim" class="mainMenuButtons">SOBRE MIM</button></div>
+         id="AccessBT1" onclick="SobreMimPopUp.style.display = 'flex'"><button data-tooltip="Conheça mais sobre mim" class="mainMenuButtons">SOBRE MIM</button></div>
 
         <div class="mainButtonsBG"
         name="MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS"
@@ -251,9 +289,16 @@
         </p>
     </div>
 
+    <div id="SobreMimPopUp">
+        <button class="usualButton" onclick="SobreMimPopUp.style.display = 'none'" style="position: fixed; top: 24px; right: 24px; transform: none;">X</button>
+      <h1>SOBRE MIM</h1>
+      <p>oi meu nome é joao lucas pipocas</p>
+    </div>
+
     <script>
       const screenForUse = document.getElementById('screenForUse');
       const mainMenu = document.getElementById('mainMenu');
+      const SobreMimPopUp = document.getElementById('SobreMimPopUp');
       const AccessBT1 = document.getElementById('AccessBT1');
       const AccessBT2 = document.getElementById('AccessBT2');
       const AccessBT3 = document.getElementById('AccessBT3');
@@ -294,6 +339,7 @@
 
       addEventListener('keydown', (e) => {
         if (e.key === 'ArrowDown') {
+            e.preventDefault();
             m++
             AccessBT1.className = 'mainButtonsBG';
          AccessBT2.className = 'mainButtonsBG';
@@ -314,6 +360,7 @@
          }
         }
         else if (e.key === 'ArrowUp') {
+            e.preventDefault();
             m--
             AccessBT1.className = 'mainButtonsBG';
          AccessBT2.className = 'mainButtonsBG';
@@ -331,6 +378,11 @@
             setTimeout(() => {showCurrent.textContent = 'PORTFÓLIO'; 
             showCurrent.style.textShadow = '2px 0px black, -2px 0px black, 0px 2px black, 0px -2px black';
             showCurrent.style.color = 'white'}, 400);}}, 2000);}
+        }
+        else if (e.key === 'Enter') {
+            e.preventDefault();
+            const currentPseudo = document.getElementById(`AccessBT${m}`);
+            currentPseudo.click();
         }
       });
     </script>

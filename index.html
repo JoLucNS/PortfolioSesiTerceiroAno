@@ -314,19 +314,19 @@
         <p id="showCurrent">PORTFÓLIO</p>
         <div class="mainButtonsBG" 
         name="SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM"
-         id="AccessBT1" onclick="SMopen()"><button data-tooltip="Conheça mais sobre mim" class="mainMenuButtons">SOBRE MIM</button></div>
+         id="AccessBT1" onmouseenter="ButtonSoundHandle(HoverSFX)" onclick="SMopen()"><button data-tooltip="Conheça mais sobre mim" class="mainMenuButtons">SOBRE MIM</button></div>
 
         <div class="mainButtonsBG"
         name="MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS"
-        id="AccessBT2"><button data-tooltip="Veja minhas atividades" class="mainMenuButtons">MATÉRIAS</button></div>
+        id="AccessBT2"  onmouseenter="ButtonSoundHandle(HoverSFX)"><button data-tooltip="Veja minhas atividades" class="mainMenuButtons">MATÉRIAS</button></div>
 
         <div class="mainButtonsBG"
         name="CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES"
-        id="AccessBT3"><button data-tooltip="Ajuste preferências" class="mainMenuButtons">CONFIGURAÇÕES</button></div>
+        id="AccessBT3"  onmouseenter="ButtonSoundHandle(HoverSFX)"><button data-tooltip="Ajuste preferências" class="mainMenuButtons">CONFIGURAÇÕES</button></div>
 
         <div class="mainButtonsBG"
         name="SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR "
-        id="AccessBT4"><button data-tooltip="Sair do portfólio" class="mainMenuButtons">SAIR</button></div>
+        id="AccessBT4"  onmouseenter="ButtonSoundHandle(HoverSFX)"><button data-tooltip="Sair do portfólio" class="mainMenuButtons">SAIR</button></div>
         <p id="Instructions">
            <span class="keyboard1">&DownArrow;</span> Para descer
            <span class="keyboard1">&UpArrow;</span> Para subir
@@ -335,12 +335,12 @@
 
     <!-- sobre mim -->
     <div id="SobreMimPopUp">
-        <button class="SMButton" data-tooltip="Tela Cheia" 
+        <button class="SMButton" onmouseenter="ButtonSoundHandle(HoverSFX)" data-tooltip="Tela Cheia" 
         onclick="if(SobreMimPopUp.style.display === 'flex' && SobreMimPopUp.style.width === '95%'){makeSMFullscreen()} else {makeSM_APopUp()}"
          style="position: fixed; top: 94px; right: 24px; z-index: 5; transform: none;">⛶</button>
-        <button class="SMButton" data-tooltip="Fechar" onclick="SMclose()" style="position: fixed; top: 24px; right: 24px; z-index: 5; transform: none;">X</button>
+        <button class="SMButton" onmouseenter="ButtonSoundHandle(HoverSFX)" data-tooltip="Fechar" onclick="SMclose()" style="position: fixed; top: 24px; right: 24px; z-index: 5; transform: none;">X</button>
       <h1>SOBRE MIM</h1>
-      <p>oi meu nome é joao lucas pipocas</p>
+      <p>oi sou joao oooo sim sim sim</p>
       <br>
       <p>vai ter muita coisa diferente aqui, eu so to testando por hora.</p>
       <hr>
@@ -389,6 +389,7 @@
       });
       /* primeira tela */
       function goUpwards() {
+         ButtonSoundHandle(HoverSFX);
          m++
          AccessBT1.className = 'mainButtonsBG';
          AccessBT2.className = 'mainButtonsBG';
@@ -408,6 +409,7 @@
             showCurrent.style.color = 'white'}, 400);}}, 2000);}}
 
       function goDownwards() {
+        ButtonSoundHandle(HoverSFX);
          m--
          AccessBT1.className = 'mainButtonsBG';
          AccessBT2.className = 'mainButtonsBG';
@@ -443,6 +445,7 @@
 
        /* sobre mim e tals */
        function SMopen() {
+        ButtonSoundHandle(ClickSFX);
         SobreMimPopUp.style.width = '95%';
         SobreMimPopUp.style.height = '95%';
         Array.from(SobreMimPopUp.children).forEach ((content) => {
@@ -457,6 +460,7 @@
         }, 800);
        }
        function SMclose() {
+        ButtonSoundHandle(CloseSFX);
         SobreMimPopUp.style.width = '0%';
         SobreMimPopUp.style.height = '0%';
         Array.from(SobreMimPopUp.children).forEach ((content) => {
@@ -475,6 +479,25 @@
         SobreMimPopUp.style.width = '95%';
         SobreMimPopUp.style.height = '95%';
        }
+
+       /* handlers de efeitos sonoros, musicas, e os efeitos sonoros aqui */
+       function ButtonSoundHandle(v) {
+        v.currentTime = 0;
+        v.play();
+       }
+
+        /* lista dos efeitos sonoros */
+        const HoverSFX = new Audio('https://file.garden/aq_0Fg8cibtOL7XF/REZERO/RE-HoverSound-Newest.MP3');
+        HoverSFX.volume = 0.5;
+        HoverSFX.loop = false;
+
+        const ClickSFX = new Audio('https://file.garden/aq_0Fg8cibtOL7XF/REZERO/RE-ClickSound.MP3');
+        ClickSFX.volume = 0.5;
+        ClickSFX.loop = false;
+
+        const CloseSFX = new Audio('https://file.garden/aq_0Fg8cibtOL7XF/REZERO/RE-CloseSound.MP3');
+        CloseSFX.volume = 0.5;
+        CloseSFX.loop = false;
 
     </script>
 </body>

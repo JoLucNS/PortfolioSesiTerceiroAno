@@ -18,5 +18,5 @@ Hoje, eu:
  - Adicionei efeitos sonoros (esse demorou um pouco pq no capcut a seleção de sons de lá é meio brega ent eu tive que juntar uns sons com outros).
 \
 Isso é tudo que eu me lembro do topo da minha cabeça. \
-
+\
 Eu acho que retiro o que disse no Dia 4/12/2026. O layout do menu vai ser mantido, mas eu vou trocar as imagens que passam na tela por meus proprios desenhos.

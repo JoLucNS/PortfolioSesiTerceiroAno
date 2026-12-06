@@ -329,7 +329,7 @@
 
     <!-- avisos, animações etc -->
     <div id="screenForUse" onclick="SFUclose()">
-       <p class="screenTexts" style="align-self: last baseline;">TUDO que voce ver aqui é temporario, e é so placeholder. <br> <br> CLIQUE EM QUALQUER LUGAR
+       <p class="screenTexts" style="align-self: last baseline;">TUDO que voce ver aqui é temporario, e é so placeholder. <br> <br> CLIQUE EM QUALQUER LUGAR, ou pressione enter
        </p>
     </div>
 
@@ -378,6 +378,11 @@
 
       <h1>OBJETIVOS</h1>
       <p>parar de usar chupeta</p>
+
+      <h1>alguns comentarios</h1>
+      <p>eu to fazendo isso desde dezembro de 2026, comecei dia 4. to muito orgulhoso doq fiz, e so de olhar esse menu de inicio eu acho que esse portfolio vai ser muito melhor doq o do segundo ano</p>
+      <br>
+      <p>ja que voce chegou cedo, se quiser assistir re:zero eu recomendo muito, mas o inicio pode ser difiicl de engolir kkkk. mas serio, vale a pena. e uma obra de arte</p>
     </div>
 
     <script>
@@ -473,10 +478,12 @@
             e.preventDefault();
             goDownwards();
         }
-        else if (e.key === 'Enter' && !SM_onScreen && portActivated) {
+        else if (e.key === 'Enter' && !SM_onScreen) {
             e.preventDefault();
+            if (portActivated) {
             const currentPseudo = document.getElementById(`AccessBT${m}`);
-            currentPseudo.click();
+            currentPseudo.click();}
+            else {SFUclose();}
         }
       });
 

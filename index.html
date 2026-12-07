@@ -16,10 +16,13 @@
          place-items: center;
          justify-items: center;
         }
+        body {
+            background: black;
+        }
         ::selection {
             background-color: rgba(255, 166, 0, 0.822);
         }
-        #mainMenu, #screenForUse, #screenForUse::before, #SobreMimPopUp {
+        #mainMenu, #screenForUse, #screenForUse::before, #SobreMimPopUp, #mainMenuBG {
          background: black;
          color: white;
          position: fixed;
@@ -28,6 +31,9 @@
          transform: translate(-50%, -50%);
          height: 100%;
          width: 100%;
+        }
+        #mainMenuBG {
+         z-index: 2;
         }
         #SobreMimPopUp {
             line-height: 1.4;
@@ -85,7 +91,7 @@
             align-items: flex-start;
             justify-content: center;
             gap: 30px;
-            background: linear-gradient(90deg,black, black, transparent), url('https://file.garden/aq_0Fg8cibtOL7XF/REZERO/subaruPlaceholder.gif') center / cover no-repeat;
+            background: linear-gradient(90deg,black, black, transparent);
             z-index: 3;
         }
         #screenForUse {
@@ -337,6 +343,7 @@
     </div>
 
     <!-- menu principal, desculpa pelos nomes gigantes KKKKK ta uma bagunça -->
+     <img id="mainMenuBG" src="https://file.garden/aq_0Fg8cibtOL7XF/REZERO/subaruPlaceholder.gif"></img>
     <div id="mainMenu">
         <p id="showCurrent">PORTFÓLIO</p>
         <div class="mainButtonsBG" 
@@ -358,6 +365,7 @@
            <span class="keyboard1">&DownArrow;</span> Para descer
            <span class="keyboard1">&UpArrow;</span> Para subir
         </p>
+    
     </div>
 
     <!-- sobre mim -->
@@ -391,6 +399,7 @@
     <script>
       const screenForUse = document.getElementById('screenForUse');
       const mainMenu = document.getElementById('mainMenu');
+      const mainMenuBG = document.getElementById('mainMenuBG');
       const SobreMimPopUp = document.getElementById('SobreMimPopUp');
       const AccessBT1 = document.getElementById('AccessBT1');
       const AccessBT2 = document.getElementById('AccessBT2');
@@ -412,7 +421,7 @@
       let m = 0;
       
       Array.from(mainButtonsBG).forEach((BGs) => {
-         BGs.addEventListener('mouseover', () => {
+         BGs.addEventListener('mouseenter', () => {
             mouseOnMainMenuButtons = true;
          m = 0;
          AccessBT1.className = 'mainButtonsBG';
@@ -420,16 +429,26 @@
          AccessBT3.className = 'mainButtonsBG';
          AccessBT4.className = 'mainButtonsBG';
          showCurrent.textContent = BGs.querySelector('.mainMenuButtons').dataset.tooltip;
+         if (BGs === AccessBT1) {
+            mainMenuBG.style.opacity = '0';
+            setTimeout(() => {
+            mainMenuBG.src = 'https://file.garden/aq_0Fg8cibtOL7XF/REZERO/PLACEHOLDER-RE.png';
+            mainMenuBG.style.opacity = '1'}, 400);}
          });
          BGs.addEventListener('mouseleave', () => {
             mouseOnMainMenuButtons = false;
+            setTimeout(() => { if (!mouseOnMainMenuButtons) {
+                mainMenuBG.style.opacity = '0';
+                setTimeout(() => {
+                mainMenuBG.src = 'https://file.garden/aq_0Fg8cibtOL7XF/REZERO/subaruPlaceholder.gif';
+                mainMenuBG.style.opacity = '1';}, 400)}}, 1000);
             setTimeout(() => {
                 if (!mouseOnMainMenuButtons && showCurrent.textContent !== 'PORTFÓLIO'){
                     showCurrent.style.color = 'transparent';
                     showCurrent.style.textShadow = 'none';
             setTimeout(() => {showCurrent.textContent = 'PORTFÓLIO'; 
             showCurrent.style.textShadow = '2px 0px black, -2px 0px black, 0px 2px black, 0px -2px black';
-            showCurrent.style.color = 'white'}, 400);}}, 2000);
+            showCurrent.style.color = 'white'}, 400);}}, 1000);
          });
       });
       /* primeira tela */
@@ -440,6 +459,12 @@
          AccessBT2.className = 'mainButtonsBG';
          AccessBT3.className = 'mainButtonsBG';
          AccessBT4.className = 'mainButtonsBG';
+         if (m === 1) {
+            mainMenuBG.style.opacity = '0';
+            setTimeout(() => {
+            mainMenuBG.src = 'https://file.garden/aq_0Fg8cibtOL7XF/REZERO/PLACEHOLDER-RE.png';
+            mainMenuBG.style.opacity = '1'}, 400);
+         }
             if (m < 5) {
          const currentPseudo = document.getElementById(`AccessBT${m}`);
          currentPseudo.className = 'mainButtonsBG-PseudoHover';
@@ -449,9 +474,12 @@
                 if (m === 0 && showCurrent.textContent !== 'PORTFÓLIO'){
                     showCurrent.style.color = 'transparent';
                     showCurrent.style.textShadow = 'none';
+                    setTimeout(() => {
+            mainMenuBG.src = 'https://file.garden/aq_0Fg8cibtOL7XF/REZERO/subaruPlaceholder.gif';
+            mainMenuBG.style.opacity = '1'}, 400);
             setTimeout(() => {showCurrent.textContent = 'PORTFÓLIO'; 
             showCurrent.style.textShadow = '2px 0px black, -2px 0px black, 0px 2px black, 0px -2px black';
-            showCurrent.style.color = 'white'}, 400);}}, 2000);}}
+            showCurrent.style.color = 'white'}, 400);}}, 1000);}}
 
       function goDownwards() {
         ButtonSoundHandle(HoverSFX);
@@ -460,6 +488,12 @@
          AccessBT2.className = 'mainButtonsBG';
          AccessBT3.className = 'mainButtonsBG';
          AccessBT4.className = 'mainButtonsBG';
+         if (m === 1) {
+            mainMenuBG.style.opacity = '0';
+            setTimeout(() => {
+            mainMenuBG.src = 'https://file.garden/aq_0Fg8cibtOL7XF/REZERO/PLACEHOLDER-RE.png';
+            mainMenuBG.style.opacity = '1'}, 400);
+         }
             if (m > 0) {
          const currentPseudo = document.getElementById(`AccessBT${m}`);
          currentPseudo.className = 'mainButtonsBG-PseudoHover';
@@ -469,9 +503,13 @@
                 if (m === 5 && showCurrent.textContent !== 'PORTFÓLIO') {
                     showCurrent.style.color = 'transparent';
                     showCurrent.style.textShadow = 'none';
+                    mainMenuBG.style.opacity = '0';
+            setTimeout(() => {
+            mainMenuBG.src = 'https://file.garden/aq_0Fg8cibtOL7XF/REZERO/subaruPlaceholder.gif';
+            mainMenuBG.style.opacity = '1'}, 400);
             setTimeout(() => {showCurrent.textContent = 'PORTFÓLIO'; 
             showCurrent.style.textShadow = '2px 0px black, -2px 0px black, 0px 2px black, 0px -2px black';
-            showCurrent.style.color = 'white'}, 400);}}, 2000);}}
+            showCurrent.style.color = 'white'}, 400);}}, 1000);}}
 
       addEventListener('keydown', (e) => {
         if (e.key === 'ArrowDown' && !SM_onScreen && portActivated) {

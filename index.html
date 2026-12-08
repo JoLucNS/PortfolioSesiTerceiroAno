@@ -414,7 +414,8 @@
 
     <!--meu preloader super esforçado e nada preguiçoso, se voce abriu o inspect e vinher falar mal eu vou soltar raios dos olhos-->
 <img width="0" src="https://file.garden/aq_0Fg8cibtOL7XF/REZERO/subaruPlaceholder.gif" height="0" preload="auto" muted style="display: none;"></img>
-<img width="0" src="https://file.garden/aq_0Fg8cibtOL7XF/REZERO/PLACEHOLDER-RE.png" height="0" preload="auto" muted style="display: none;"></img>
+<img width="0" src="https://file.garden/aq_0Fg8cibtOL7XF/REZERO/RE-PlaceholderRemake3.png" height="0" preload="auto" muted style="display: none;"></img>
+<img width="0" src="https://file.garden/aq_0Fg8cibtOL7XF/REZERO/RE-PlaceholderRemake2.png" height="0" preload="auto" muted style="display: none;"></img>
 
     <script>
       const Warning = document.getElementById('Warning');
@@ -453,7 +454,12 @@
          if (BGs === AccessBT1) {
             mainMenuBG.style.opacity = '0';
             setTimeout(() => {
-            mainMenuBG.src = 'https://file.garden/aq_0Fg8cibtOL7XF/REZERO/PLACEHOLDER-RE.png';
+            mainMenuBG.src = 'https://file.garden/aq_0Fg8cibtOL7XF/REZERO/RE-PlaceholderRemake3.png';
+            mainMenuBG.style.opacity = '1'}, 400);}
+            else {
+            mainMenuBG.style.opacity = '0';
+            setTimeout(() => {
+            mainMenuBG.src = 'https://file.garden/aq_0Fg8cibtOL7XF/REZERO/RE-PlaceholderRemake2.png';
             mainMenuBG.style.opacity = '1'}, 400);}
          });
          BGs.addEventListener('mouseleave', () => {
@@ -481,7 +487,12 @@
          if (m === 1) {
             mainMenuBG.style.opacity = '0';
             setTimeout(() => {
-            mainMenuBG.src = 'https://file.garden/aq_0Fg8cibtOL7XF/REZERO/PLACEHOLDER-RE.png';
+            mainMenuBG.src = 'https://file.garden/aq_0Fg8cibtOL7XF/REZERO/RE-PlaceholderRemake3.png';
+            mainMenuBG.style.opacity = '1'}, 400);
+         } else if (m === 2 || m === 3 || m === 4) {
+            mainMenuBG.style.opacity = '0';
+            setTimeout(() => {
+            mainMenuBG.src = 'https://file.garden/aq_0Fg8cibtOL7XF/REZERO/RE-PlaceholderRemake2.png';
             mainMenuBG.style.opacity = '1'}, 400);
          }
             if (m < 5) {
@@ -510,7 +521,12 @@
          if (m === 1) {
             mainMenuBG.style.opacity = '0';
             setTimeout(() => {
-            mainMenuBG.src = 'https://file.garden/aq_0Fg8cibtOL7XF/REZERO/PLACEHOLDER-RE.png';
+            mainMenuBG.src = 'https://file.garden/aq_0Fg8cibtOL7XF/REZERO/RE-PlaceholderRemake3.png';
+            mainMenuBG.style.opacity = '1'}, 400);
+         } else if (m === 2 || m === 3 || m === 4) {
+            mainMenuBG.style.opacity = '0';
+            setTimeout(() => {
+            mainMenuBG.src = 'https://file.garden/aq_0Fg8cibtOL7XF/REZERO/RE-PlaceholderRemake2.png';
             mainMenuBG.style.opacity = '1'}, 400);
          }
             if (m > 0) {
@@ -606,8 +622,9 @@
         setTimeout(() => {
             Warning.style.opacity = 0;
             Warning.style.transform = 'translate(-50%, -50%) translateY(-1000px)';
-            WIP_Running = false;
-        }, 3000);}
+        }, 3000);
+        setTimeout(() => {WIP_Running = false;
+            Warning.style.display = 'none';}, 4000);}
        }
 
        /* handlers de efeitos sonoros, musicas, e os efeitos sonoros aqui */

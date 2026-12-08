@@ -578,6 +578,7 @@
             else {SFUclose();}
 
         } else if (e.key === 'X' || e.key === 'x' || e.key === 'Backspace') {
+            e.preventDefault();
             if (SobreMimPopUp.style.width !== '0%') {SMclose();}
         }
       });

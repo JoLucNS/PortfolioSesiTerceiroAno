@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"> 
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -290,6 +290,7 @@
             top: 12px;
             width: 100%;
             margin: 12px;
+            margin-right: 30px;
             box-sizing: border-box;
             overflow: visible;
         }
@@ -311,6 +312,17 @@
             height: max-content;
             left: calc(100% - 50px);
             top: 100%;
+        }
+        #Warning {
+            pointer-events: none;
+            top: 10%;
+            transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55), opacity 1s linear;
+            position: absolute;
+            left: 50%;
+            transform: translate(-50%, -50%) translateY(-1000px);
+            opacity: 0;
+            display: none;
+            z-index: 1000;
         }
         .SMButton[data-tooltip]:hover::after {
             opacity: 1;
@@ -336,6 +348,10 @@
 </head>
 <body>
 
+    <div id="Warning" class="usualButton">
+        <p>Ainda não foi feito</p>
+    </div>
+
     <!-- avisos, animações etc -->
     <div id="screenForUse" onclick="SFUclose()">
        <p class="screenTexts" style="align-self: last baseline;">TUDO que voce ver aqui é temporario, e é so placeholder. <br> <br> CLIQUE EM QUALQUER LUGAR, ou pressione enter
@@ -352,15 +368,15 @@
 
         <div class="mainButtonsBG"
         name="MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS"
-        id="AccessBT2"  onmouseenter="ButtonSoundHandle(HoverSFX)"><button data-tooltip="Veja minhas atividades" class="mainMenuButtons">MATÉRIAS</button></div>
+        id="AccessBT2"  onmouseenter="ButtonSoundHandle(HoverSFX)" onclick="WIP()"><button data-tooltip="Veja minhas atividades" class="mainMenuButtons">MATÉRIAS</button></div>
 
         <div class="mainButtonsBG"
         name="CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES"
-        id="AccessBT3"  onmouseenter="ButtonSoundHandle(HoverSFX)"><button data-tooltip="Ajuste preferências" class="mainMenuButtons">CONFIGURAÇÕES</button></div>
+        id="AccessBT3"  onmouseenter="ButtonSoundHandle(HoverSFX)" onclick="WIP()"><button data-tooltip="Ajuste preferências" class="mainMenuButtons">CONFIGURAÇÕES</button></div>
 
         <div class="mainButtonsBG"
         name="SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR "
-        id="AccessBT4"  onmouseenter="ButtonSoundHandle(HoverSFX)"><button data-tooltip="Sair do portfólio" class="mainMenuButtons">SAIR</button></div>
+        id="AccessBT4"  onmouseenter="ButtonSoundHandle(HoverSFX)" onclick="WIP()"><button data-tooltip="Sair do portfólio" class="mainMenuButtons">SAIR</button></div>
         <p id="Instructions">
            <span class="keyboard1">&DownArrow;</span> Para descer
            <span class="keyboard1">&UpArrow;</span> Para subir
@@ -401,6 +417,7 @@
 <img width="0" src="https://file.garden/aq_0Fg8cibtOL7XF/REZERO/PLACEHOLDER-RE.png" height="0" preload="auto" muted style="display: none;"></img>
 
     <script>
+      const Warning = document.getElementById('Warning');
       const screenForUse = document.getElementById('screenForUse');
       const mainMenu = document.getElementById('mainMenu');
       const mainMenuBG = document.getElementById('mainMenuBG');
@@ -441,16 +458,14 @@
          });
          BGs.addEventListener('mouseleave', () => {
             mouseOnMainMenuButtons = false;
-            setTimeout(() => { if (!mouseOnMainMenuButtons) {
-                mainMenuBG.style.opacity = '0';
-                setTimeout(() => {
-                mainMenuBG.src = 'https://file.garden/aq_0Fg8cibtOL7XF/REZERO/subaruPlaceholder.gif';
-                mainMenuBG.style.opacity = '1';}, 400)}}, 1000);
             setTimeout(() => {
                 if (!mouseOnMainMenuButtons && showCurrent.textContent !== 'PORTFÓLIO'){
                     showCurrent.style.color = 'transparent';
+                    mainMenuBG.style.opacity = '0';
                     showCurrent.style.textShadow = 'none';
             setTimeout(() => {showCurrent.textContent = 'PORTFÓLIO'; 
+            mainMenuBG.src = 'https://file.garden/aq_0Fg8cibtOL7XF/REZERO/subaruPlaceholder.gif';
+                mainMenuBG.style.opacity = '1';
             showCurrent.style.textShadow = '2px 0px black, -2px 0px black, 0px 2px black, 0px -2px black';
             showCurrent.style.color = 'white'}, 400);}}, 1000);
          });
@@ -478,10 +493,10 @@
                 if (m === 0 && showCurrent.textContent !== 'PORTFÓLIO'){
                     showCurrent.style.color = 'transparent';
                     showCurrent.style.textShadow = 'none';
-                    setTimeout(() => {
-            mainMenuBG.src = 'https://file.garden/aq_0Fg8cibtOL7XF/REZERO/subaruPlaceholder.gif';
-            mainMenuBG.style.opacity = '1'}, 400);
+                    mainMenuBG.style.opacity = '0';
             setTimeout(() => {showCurrent.textContent = 'PORTFÓLIO'; 
+            mainMenuBG.src = 'https://file.garden/aq_0Fg8cibtOL7XF/REZERO/subaruPlaceholder.gif';
+                mainMenuBG.style.opacity = '1';
             showCurrent.style.textShadow = '2px 0px black, -2px 0px black, 0px 2px black, 0px -2px black';
             showCurrent.style.color = 'white'}, 400);}}, 1000);}}
 
@@ -508,10 +523,9 @@
                     showCurrent.style.color = 'transparent';
                     showCurrent.style.textShadow = 'none';
                     mainMenuBG.style.opacity = '0';
-            setTimeout(() => {
-            mainMenuBG.src = 'https://file.garden/aq_0Fg8cibtOL7XF/REZERO/subaruPlaceholder.gif';
-            mainMenuBG.style.opacity = '1'}, 400);
             setTimeout(() => {showCurrent.textContent = 'PORTFÓLIO'; 
+            mainMenuBG.src = 'https://file.garden/aq_0Fg8cibtOL7XF/REZERO/subaruPlaceholder.gif';
+            mainMenuBG.style.opacity = '1';
             showCurrent.style.textShadow = '2px 0px black, -2px 0px black, 0px 2px black, 0px -2px black';
             showCurrent.style.color = 'white'}, 400);}}, 1000);}}
 
@@ -527,13 +541,13 @@
             e.preventDefault();
             if (portActivated) {
             const currentPseudo = document.getElementById(`AccessBT${m}`);
-            currentPseudo.click();}
+            currentPseudo.click();
+            if (m === 2 || m === 3 || m === 4) {WIP()}}
             else {SFUclose();}
         }
       });
 
        /* sobre mim e tals */
-
        function SMopen() {
         SM_onScreen = true;
         mainMenu.style.pointerEvents = 'none';
@@ -566,12 +580,34 @@
         }, 700);
        }
        function makeSMFullscreen() {
+        ButtonSoundHandle(ZoomInSFX);
         SobreMimPopUp.style.width = '100%';
         SobreMimPopUp.style.height = '100%';
        }
        function makeSM_APopUp() {
+        ButtonSoundHandle(ZoomOutSFX);
         SobreMimPopUp.style.width = '95%';
         SobreMimPopUp.style.height = '95%';
+       }
+
+       /* função temporaria pra alguns botões quando algo nao estiver pronto ainda */
+
+       let WIP_Running = false;
+
+       function WIP() {
+        if (WIP_Running) {} else {
+            WIP_Running = true;
+        ButtonSoundHandle(FailSFX)
+        Warning.style.display = 'block';
+        setTimeout(() => {
+            Warning.style.opacity = 1;
+            Warning.style.transform = 'translate(-50%, -50%)';
+        }, 200);
+        setTimeout(() => {
+            Warning.style.opacity = 0;
+            Warning.style.transform = 'translate(-50%, -50%) translateY(-1000px)';
+            WIP_Running = false;
+        }, 3000);}
        }
 
        /* handlers de efeitos sonoros, musicas, e os efeitos sonoros aqui */
@@ -592,6 +628,18 @@
         const CloseSFX = new Audio('https://file.garden/aq_0Fg8cibtOL7XF/REZERO/RE-CloseSound.MP3');
         CloseSFX.volume = 0.5;
         CloseSFX.loop = false;
+
+        const ZoomInSFX = new Audio('https://file.garden/aq_0Fg8cibtOL7XF/REZERO/RE-ZoomInSound.MP3');
+        ZoomInSFX.volume = 0.5;
+        ZoomInSFX.loop = false;
+
+        const ZoomOutSFX = new Audio('https://file.garden/aq_0Fg8cibtOL7XF/REZERO/RE-ZoomOutSound.MP3');
+        ZoomOutSFX.volume = 0.5;
+        ZoomOutSFX.loop = false;
+
+        const FailSFX = new Audio('https://file.garden/aq_0Fg8cibtOL7XF/REZERO/RE-FailSound.MP3');
+        FailSFX.volume = 0.5;
+        FailSFX.loop = false;
 
     </script>
 </body>

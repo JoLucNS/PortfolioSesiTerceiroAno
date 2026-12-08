@@ -143,7 +143,7 @@
             position: absolute;
             background: linear-gradient(90deg, transparent, rgb(0,0,0,0.4), rgb(0,0,0,0.4), transparent);
         }
-        .mainMenuButtons, .mainButtonsBG::before, .mainButtonsBG-PseudoHover::before {
+        .mainMenuButtons, .mainButtonsBG::before, .mainButtonsBG-PseudoHover::before, .mainButtonsBG-PseudoActive::before {
             text-shadow: 0 0 4px black, 0 0 4px black, 0 0 4px black;
             padding: 10px;
             position: relative;
@@ -156,19 +156,23 @@
             justify-self: left;
             color: white;
         }
-        .mainButtonsBG:hover .mainMenuButtons, .mainButtonsBG-PseudoHover .mainMenuButtons {
+        .mainButtonsBG:hover .mainMenuButtons, .mainButtonsBG-PseudoHover .mainMenuButtons, .mainButtonsBG-PseudoActive .mainMenuButtons {
             margin-left: 100px;
             color: white;
             font-size: 54px;
             font-weight: 600;
             transform: skewX(-10deg);
         }
-        .mainButtonsBG-PseudoHover {
+        .mainButtonsBG-PseudoHover, .mainButtonsBG-PseudoActive {
             width: 100%;
             cursor: pointer;
             height: max-content;
         }
-        .mainButtonsBG, .mainButtonsBG-PseudoHover {
+        .mainButtonsBG:active, .mainButtonsBG:active::before, .mainButtonsBG-PseudoActive, .mainButtonsBG-PseudoActive::before {
+            transition: background-size 0.1s ease, all 0.1s ease!important;
+            padding: 40px 20px!important;
+        }
+        .mainButtonsBG, .mainButtonsBG-PseudoHover, .mainButtonsBG-PseudoActive{
             position: relative;
             width: 100%;
             cursor: pointer;
@@ -177,14 +181,14 @@
             background-size: 1% 100%;
             background-image: linear-gradient(90deg, transparent, orange, orange, orange, orange, transparent, transparent);
             height: max-content;
-            transition: background-size 0.4s ease, opacity 0.4s ease;
+            transition: background-size 0.4s ease, all 0.4s ease;
         }
-        .mainButtonsBG:hover, .mainButtonsBG-PseudoHover {
+        .mainButtonsBG:hover, .mainButtonsBG-PseudoHover, .mainButtonsBG-PseudoActive {
             background-size: 100% 100%;
             border-image: linear-gradient(90deg, transparent, white, white, white, white, transparent, transparent) 1;
             mix-blend-mode:screen;
         }
-        .mainButtonsBG::before, .mainButtonsBG-PseudoHover::before{
+        .mainButtonsBG::before, .mainButtonsBG-PseudoHover::before, .mainButtonsBG-PseudoActive::before{
             content: attr(name) "   " attr(name) "   ";
             transition: all 0.4s ease;
             white-space: nowrap;
@@ -203,7 +207,7 @@
             text-shadow: none;
             opacity: 0;
         }
-        .mainButtonsBG:hover::before, .mainButtonsBG-PseudoHover::before {
+        .mainButtonsBG:hover::before, .mainButtonsBG-PseudoHover::before, .mainButtonsBG-PseudoActive::before {
             opacity: 0.4;
             animation: slide 10s linear infinite;
         }
@@ -251,6 +255,12 @@
             left: calc(100% + 40px);
         }
         .mainButtonsBG-PseudoHover .mainMenuButtons[data-tooltip]::after {
+            content: '↰';
+            transition-delay: 0.6s;
+            opacity: 1;
+            left: calc(100% + 40px);
+        }
+        .mainButtonsBG-PseudoActive .mainMenuButtons[data-tooltip]::after {
             content: '↰';
             transition-delay: 0.6s;
             opacity: 1;
@@ -549,17 +559,26 @@
         if (e.key === 'ArrowDown' && !SM_onScreen && portActivated) {
             e.preventDefault();
             goUpwards();}
-        else if (e.key === 'ArrowUp' && !SM_onScreen && portActivated) {
+
+        else if (e.key === 'ArrowUp' && !SM_onScreen && portActivated) { /* nota pra mim mesmo, lembra de adicionar mais condicionais quando for necessario */
             e.preventDefault();
             goDownwards();
         }
+
         else if (e.key === 'Enter' && !SM_onScreen) {
             e.preventDefault();
             if (portActivated) {
             const currentPseudo = document.getElementById(`AccessBT${m}`);
             currentPseudo.click();
+            currentPseudo.className = 'mainButtonsBG-PseudoActive';
+            setTimeout(() => {
+                currentPseudo.className = 'mainButtonsBG-PseudoHover';
+            }, 70);
             if (m === 2 || m === 3 || m === 4) {WIP()}}
             else {SFUclose();}
+
+        } else if (e.key === 'X' || e.key === 'x' || e.key === 'Backspace') {
+            if (SobreMimPopUp.style.width !== '0%') {SMclose();}
         }
       });
 

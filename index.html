@@ -62,6 +62,8 @@
         #SobreMimPopUp p {
             font-family: Georgia, 'Times New Roman', Times, serif;
             position: relative;
+            max-width: 80%;
+            min-width: 0;
             margin: 10px;
             font-size: 18px;
         }
@@ -239,7 +241,6 @@
             height: max-content;
             left: calc(100% + 10px);
             border-radius: 10px;
-            color: white;
             padding: 20px 15px;
             background: linear-gradient(0deg,rgb(85, 90, 105), rgb(56, 54, 92));
             border: rgb(85, 90, 105) 3px solid;
@@ -390,6 +391,7 @@
         <p id="Instructions">
            <span class="keyboard1">&DownArrow;</span> Para descer
            <span class="keyboard1">&UpArrow;</span> Para subir
+           <br>
         </p>
     
     </div>
@@ -420,6 +422,8 @@
       <p>eu to fazendo isso desde dezembro de 2026, comecei dia 4. to muito orgulhoso doq fiz, e so de olhar esse menu de inicio eu acho que esse portfolio vai ser muito melhor doq o do segundo ano</p>
       <br>
       <p>ja que voce chegou cedo, se quiser assistir re:zero eu recomendo muito, mas o inicio pode ser difiicl de engolir kkkk. mas serio, vale a pena. e uma obra de arte</p>
+      <br>
+      <p>se estiver se perguntando, a musica tocando é 'Stay Alive', o instrumental dela.</p>
     </div>
 
     <!--meu preloader super esforçado e nada preguiçoso, se voce abriu o inspect e vinher falar mal eu vou soltar raios dos olhos-->
@@ -449,6 +453,7 @@
         portActivated = true;
         screenForUse.style.opacity = '0';
         setTimeout(() => {screenForUse.style.display = 'none';}, 400);
+        ButtonSoundHandle(StayAlive);
       }
       let m = 0;
       
@@ -677,6 +682,11 @@
         const FailSFX = new Audio('https://file.garden/aq_0Fg8cibtOL7XF/REZERO/RE-FailSound.MP3');
         FailSFX.volume = 0.5;
         FailSFX.loop = false;
+
+        /* lista de músicas */ 
+        const StayAlive = new Audio('https://file.garden/aq_0Fg8cibtOL7XF/REZERO/RE-StayAlive-Instrumental.mp3');
+        StayAlive.volume = 0.3;
+        StayAlive.loop = true;
 
     </script>
 </body>

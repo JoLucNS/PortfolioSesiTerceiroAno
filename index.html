@@ -78,13 +78,12 @@
             text-shadow: 2px 0px black, -2px 0px black, 0px 2px black, 0px -2px black;
         }
         #SobreMimPopUp hr {
-            border: 2px solid white;
+            border: 2px solid black;
+            border-image: linear-gradient(120deg, white,transparent, white, white, transparent, white) 1;
             width: 95%;
             margin: 10px;
-            padding: 10px 10px;
+            padding: 1px 10px;
             background: black;
-            corner-shape: scoop;
-            border-radius: 100%;
         }
         #mainMenu {
             display: flex;
@@ -278,19 +277,22 @@
             font-size: 20px;
             position: relative;
             background: black;
-            border: 2px solid white;
+            border: 2px solid black;
             border-image: linear-gradient(45deg, white, white, transparent, white, white) 1;
             padding: 10px 20px;
+            outline: 2px solid black;
             color: white;
         }
         .usualButton:hover, .SMButton:hover {
+            outline: 2px solid orange;
             text-shadow: 2px 0px black, -2px 0px black, 0px 2px black, 0px -2px black;
-            background: #FFA50090;
-            border: white 2px solid;
+            background: orange;
+            border-image: linear-gradient(60deg, black, black, transparent, black, black) 1;
         }
         .usualButton:active, .SMButton:active {
             transition: all 0.1s ease;
-            background: orange;
+            background: rgb(255, 213, 134);
+            outline: 7px solid rgb(255, 213, 134);
         }
         .SMBHolder {
             position: sticky;
@@ -409,21 +411,32 @@
       <p>vai ter muita coisa diferente aqui, eu so to testando por ora.</p>
       <br>
       <h1>QUALIDADES</h1>
+      <h2>BOAS</h2>
       <p>ok</p>
+      <br>
+      <hr>
+      <h2>RUINS</h2>
+      <p>ko</p>
       <br>
 
       <h1>CONQUISTAS</h1>
+      <br>
       <p>aprender o abc aos 16</p>
+      <br>
 
       <h1>OBJETIVOS</h1>
+      <br>
       <p>parar de usar chupeta</p>
+      <br>
 
       <h1>alguns comentarios</h1>
+      <br>
       <p>eu to fazendo isso desde dezembro de 2026, comecei dia 4. to muito orgulhoso doq fiz, e so de olhar esse menu de inicio eu acho que esse portfolio vai ser muito melhor doq o do segundo ano</p>
       <br>
       <p>ja que voce chegou cedo, se quiser assistir re:zero eu recomendo muito, mas o inicio pode ser difiicl de engolir kkkk. mas serio, vale a pena. e uma obra de arte</p>
       <br>
       <p>se estiver se perguntando, a musica tocando é 'Stay Alive', o instrumental dela.</p>
+      <br>
     </div>
 
     <!--meu preloader super esforçado e nada preguiçoso, se voce abriu o inspect e vinher falar mal eu vou soltar raios dos olhos-->

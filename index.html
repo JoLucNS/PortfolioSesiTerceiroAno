@@ -22,7 +22,7 @@
         ::selection {
             background-color: rgba(255, 166, 0, 0.822);
         }
-        #mainMenu, #screenForUse, #screenForUse::before, #SobreMimPopUp, #mainMenuBG, #SoundVis {
+        #mainMenu, #screenForUse, #screenForUse::before, #SobreMimPopUp, #mainMenuBG, #SoundVis, #Settings {
          background: black;
          color: white;
          position: fixed;
@@ -371,6 +371,19 @@
             transform: translate(-50%, -50%);
             mix-blend-mode: difference;
         }
+        #Settings {
+            display: none;
+            flex-direction: column;
+            place-content: center;
+            justify-content: center;
+            z-index: 100;
+            width: 70%;
+            height: 60%;
+            opacity: 0;
+            background: black;
+            border: 2px solid transparent;
+            border-image: linear-gradient(45deg, white, white, transparent, white, white) 1;
+        }
     </style>
 </head>
 <body>
@@ -398,7 +411,7 @@
 
         <div class="mainButtonsBG"
         name="CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES"
-        id="AccessBT3"  onmouseenter="ButtonSoundHandle(HoverSFX)" onclick="WIP()"><button data-tooltip="Ajuste preferências" class="mainMenuButtons">CONFIGURAÇÕES</button></div>
+        id="AccessBT3"  onmouseenter="ButtonSoundHandle(HoverSFX)" onclick="SettingsOpen()"><button data-tooltip="Ajuste preferências" class="mainMenuButtons">CONFIGURAÇÕES</button></div>
 
         <div class="mainButtonsBG"
         name="SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR "
@@ -409,8 +422,6 @@
            <span class="keyboard1">&UpArrow;</span> Para subir
            <br>
         </p>
-        
-    
     </div>
 
     <!-- sobre mim -->
@@ -454,6 +465,13 @@
       <br>
     </div>
 
+    <!-- configurações -->
+
+    <div id="Settings">
+        <button id="exitSettings" class="usualButton" style="position: fixed; top: 10px; right: 10px;" onmouseenter="ButtonSoundHandle(HoverSFX)" onclick="SettingsClose()">X</button>
+        <p>desculpa, nada aqui ainda</p>
+    </div>
+
     <!--meu preloader super esforçado e nada preguiçoso, se voce abriu o inspect e vinher falar mal eu vou soltar raios dos olhos-->
 <img width="0" src="https://file.garden/aq_0Fg8cibtOL7XF/REZERO/subaruPlaceholder.gif" height="0" preload="auto" muted style="display: none;"></img>
 <img width="0" src="https://file.garden/aq_0Fg8cibtOL7XF/REZERO/RE-PlaceholderRemake3.png" height="0" preload="auto" muted style="display: none;"></img>
@@ -473,6 +491,7 @@
       const mainButtonsBG = document.getElementsByClassName('mainButtonsBG');
       const showCurrent = document.getElementById('showCurrent');
       const SoundVis = document.getElementById('SoundVis');
+      const Settings = document.getElementById('Settings');
       
       /* nome longo kkkkkk mas plmns ta na cara oq faz */
       let mouseOnMainMenuButtons = false
@@ -629,6 +648,7 @@
 
        /* sobre mim e tals */
        function SMopen() {
+        SettingsClose();
         SM_onScreen = true;
         mainMenu.style.pointerEvents = 'none';
         ButtonSoundHandle(ClickSFX);
@@ -670,6 +690,34 @@
         SobreMimPopUp.style.height = '95%';
        }
 
+       /* mostrar configurações */
+
+       let mouseIsOutSettings;
+
+       function SettingsOpen() {
+        clearTimeout(mouseIsOutSettings);
+        ButtonSoundHandle(ClickSFX);
+        Settings.style.display = 'flex';
+        setTimeout(() => {
+            Settings.style.opacity = '1';
+        }, 1);
+       }
+       function SettingsClose() {
+        ButtonSoundHandle(ZoomOutSFX);
+        Settings.style.opacity = '0'; 
+        setTimeout(() => {
+            Settings.style.display = 'none';
+        }, 400);
+       }
+
+       Settings.addEventListener('mouseenter', () => {
+        clearTimeout(mouseIsOutSettings);
+       });
+
+       Settings.addEventListener('mouseleave', () => {
+        mouseIsOutSettings = setTimeout(SettingsClose, 1000);
+       });
+
        /* função temporaria pra alguns botões quando algo nao estiver pronto ainda */
 
        let WIP_Running = false;
@@ -708,27 +756,27 @@
 
         /* lista dos efeitos sonoros */
         const HoverSFX = new Audio('https://file.garden/aq_0Fg8cibtOL7XF/REZERO/RE-HoverSound-Newest.MP3');
-        HoverSFX.volume = 0.5;
+        HoverSFX.volume = 0.8;
         HoverSFX.loop = false;
 
         const ClickSFX = new Audio('https://file.garden/aq_0Fg8cibtOL7XF/REZERO/RE-ClickSound.MP3');
-        ClickSFX.volume = 0.5;
+        ClickSFX.volume = 0.8;
         ClickSFX.loop = false;
 
         const CloseSFX = new Audio('https://file.garden/aq_0Fg8cibtOL7XF/REZERO/RE-CloseSound.MP3');
-        CloseSFX.volume = 0.5;
+        CloseSFX.volume = 0.8;
         CloseSFX.loop = false;
 
         const ZoomInSFX = new Audio('https://file.garden/aq_0Fg8cibtOL7XF/REZERO/RE-ZoomInSound.MP3');
-        ZoomInSFX.volume = 0.5;
+        ZoomInSFX.volume = 0.8;
         ZoomInSFX.loop = false;
 
         const ZoomOutSFX = new Audio('https://file.garden/aq_0Fg8cibtOL7XF/REZERO/RE-ZoomOutSound.MP3');
-        ZoomOutSFX.volume = 0.5;
+        ZoomOutSFX.volume = 0.8;
         ZoomOutSFX.loop = false;
 
         const FailSFX = new Audio('https://file.garden/aq_0Fg8cibtOL7XF/REZERO/RE-FailSound.MP3');
-        FailSFX.volume = 0.5;
+        FailSFX.volume = 0.8;
         FailSFX.loop = false;
 
         /* lista de músicas */ 
@@ -754,7 +802,7 @@
         const height = SoundVis.clientHeight;
 
         function resizeCanvas() {
-        const dpr = window.devicePixelRatio || 1;
+        const dpr = window.devicePixelRatio;
         const width = SoundVis.clientWidth;
         const height = SoundVis.clientHeight;
         

@@ -119,8 +119,9 @@
             transform: translateX(-50%);
             border-radius: 10px;
         }
-        #instructions {
-            z-index: 4;
+        #Instructions {
+            z-index: 5;
+            left: 50%;
         }
         #showCurrent {
             padding: 10px 60px;
@@ -361,6 +362,14 @@
             border-radius: 10px;
             transform: rotateX(30deg);
         }
+        #SoundVis {
+            z-index: 3;
+            background: linear-gradient(0deg, black, transparent);
+            height: 20%;
+            top: 90%;
+            transform: translate(-50%, -50%);
+            mix-blend-mode: difference;
+        }
     </style>
 </head>
 <body>
@@ -393,12 +402,13 @@
         <div class="mainButtonsBG"
         name="SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR "
         id="AccessBT4"  onmouseenter="ButtonSoundHandle(HoverSFX)" onclick="WIP()"><button data-tooltip="Sair do portfólio" class="mainMenuButtons">SAIR</button></div>
+        <canvas id="SoundVis"></canvas>
         <p id="Instructions">
            <span class="keyboard1">&DownArrow;</span> Para descer
            <span class="keyboard1">&UpArrow;</span> Para subir
            <br>
-           
         </p>
+        
     
     </div>
 
@@ -472,7 +482,7 @@
         portActivated = true;
         screenForUse.style.opacity = '0';
         setTimeout(() => {screenForUse.style.display = 'none';}, 400);
-         ButtonSoundHandle(StayAlive);
+         audioContext.resume().then(() => StayAlive.play()).then(() => drawform()).catch(error => {WIP(); Warning.textContent = `Algo deu errado: ${error}`});
       }
       let m = 0;
       
@@ -721,9 +731,73 @@
         FailSFX.loop = false;
 
         /* lista de músicas */ 
-        const StayAlive = new Audio('https://file.garden/aq_0Fg8cibtOL7XF/REZERO/RE-StayAlive-Instrumental.mp3');
-        StayAlive.volume = 0.3;
+
+        /* visualizador de audio... eu aprendi a fazer dia 10, mas desisti de adicionar. dia 11 hoje eu to refazendo em outro estilo
+        aprendi com stack e um video no youtube, e aprendi com ia pra conectar o StayAlive no visualizador com */
+        const StayAlive = new Audio();
+        StayAlive.crossOrigin = 'anonymous';
+        StayAlive.src = 'https://file.garden/aq_0Fg8cibtOL7XF/REZERO/RE-StayAlive-Instrumental.mp3';
+        StayAlive.volume = 0.2;
         StayAlive.loop = true;
+
+
+        const SVcontext = SoundVis.getContext('2d');
+        const audioContext = new window.AudioContext();
+        const analyser = audioContext.createAnalyser();
+        analyser.fftSize = 1024;
+        const musicSource = audioContext.createMediaElementSource(StayAlive);
+        musicSource.connect(analyser);
+        analyser.connect(audioContext.destination);
+        const dpr = window.devicePixelRatio || 1;
+        const width = SoundVis.clientWidth;
+        const height = SoundVis.clientHeight;
+
+        function resizeCanvas() {
+        const dpr = window.devicePixelRatio || 1;
+        const width = SoundVis.clientWidth;
+        const height = SoundVis.clientHeight;
+        
+        SoundVis.width = Math.round(width * dpr);
+        SoundVis.height = Math.round(height * dpr);
+        SVcontext.setTransform(dpr, 0,0, dpr, 0, 0);
+    }
+        window.addEventListener('resize', resizeCanvas);
+        
+        function drawform() {
+            resizeCanvas();
+            const bufferLength = analyser.frequencyBinCount;
+            const data = new Uint8Array(analyser.fftSize);
+
+            function draw() {
+                const centerY = height/2;
+                const amplitude = height;
+
+            analyser.getByteTimeDomainData(data);
+
+            SVcontext.clearRect(0,0,width, height);
+            SVcontext.lineWidth = 1;
+            SVcontext.strokeStyle = 'rgb(255, 165, 0, 0.9)';
+            SVcontext.lineCap = 'round';
+
+
+            SVcontext.beginPath(); 
+            const widthOfLine = width / (bufferLength - 1);
+
+            for (let i = 0; i < bufferLength; i++) {
+                const x = i * widthOfLine;
+                const y = centerY + ((data[i] - 128) / 128) * amplitude;
+            
+            if (x===0) {
+                SVcontext.moveTo(x, y);
+            } else {
+                SVcontext.lineTo(x, y)
+            }}
+            SVcontext.stroke();
+            requestAnimationFrame(draw);
+            }
+            draw();
+        }
+
     </script>
 </body>
 <html>

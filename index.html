@@ -22,7 +22,7 @@
         ::selection {
             background-color: rgba(255, 166, 0, 0.822);
         }
-        #mainMenu, #screenForUse, #screenForUse::before, #SobreMimPopUp, #mainMenuBG {
+        #mainMenu, #screenForUse, #screenForUse::before, #SobreMimPopUp, #mainMenuBG, #SoundVis {
          background: black;
          color: white;
          position: fixed;
@@ -118,6 +118,9 @@
             left: 50%;
             transform: translateX(-50%);
             border-radius: 10px;
+        }
+        #instructions {
+            z-index: 4;
         }
         #showCurrent {
             padding: 10px 60px;
@@ -271,7 +274,7 @@
             50% {opacity: 1;}
             to {opacity: 0.25;}
         }
-        .usualButton, .SMButton {
+        .usualButton, .SMButton, .WarningRE {
             cursor: pointer;
             overflow: visible;
             font-size: 20px;
@@ -283,7 +286,8 @@
             outline: 2px solid black;
             color: white;
         }
-        .usualButton:hover, .SMButton:hover {
+        .usualButton:hover, .SMButton:hover, .WarningRE {
+            box-shadow: 0 0 0 4px black;
             outline: 2px solid orange;
             text-shadow: 2px 0px black, -2px 0px black, 0px 2px black, 0px -2px black;
             background: orange;
@@ -329,7 +333,7 @@
         #Warning {
             pointer-events: none;
             top: 10%;
-            transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55), opacity 1s linear;
+            transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55), opacity 1s linear, color 0.3s ease, border-image 0.3s ease;
             position: absolute;
             left: 50%;
             transform: translate(-50%, -50%) translateY(-1000px);
@@ -370,7 +374,6 @@
        <p class="screenTexts" style="align-self: last baseline;">TUDO que voce ver aqui é temporario, e é so placeholder. <br> <br> CLIQUE EM QUALQUER LUGAR, ou pressione enter
        </p>
     </div>
-
     <!-- menu principal, desculpa pelos nomes gigantes KKKKK ta uma bagunça -->
      <img id="mainMenuBG" src="https://file.garden/aq_0Fg8cibtOL7XF/REZERO/subaruPlaceholder.gif"></img>
     <div id="mainMenu">
@@ -394,6 +397,7 @@
            <span class="keyboard1">&DownArrow;</span> Para descer
            <span class="keyboard1">&UpArrow;</span> Para subir
            <br>
+           
         </p>
     
     </div>
@@ -445,6 +449,7 @@
 <img width="0" src="https://file.garden/aq_0Fg8cibtOL7XF/REZERO/RE-PlaceholderRemake2.png" height="0" preload="auto" muted style="display: none;"></img>
 
     <script>
+        /* elementos */
       const Warning = document.getElementById('Warning');
       const screenForUse = document.getElementById('screenForUse');
       const mainMenu = document.getElementById('mainMenu');
@@ -456,6 +461,7 @@
       const AccessBT4 = document.getElementById('AccessBT4');
       const mainButtonsBG = document.getElementsByClassName('mainButtonsBG');
       const showCurrent = document.getElementById('showCurrent');
+      const SoundVis = document.getElementById('SoundVis');
       
       /* nome longo kkkkkk mas plmns ta na cara oq faz */
       let mouseOnMainMenuButtons = false
@@ -466,7 +472,7 @@
         portActivated = true;
         screenForUse.style.opacity = '0';
         setTimeout(() => {screenForUse.style.display = 'none';}, 400);
-        ButtonSoundHandle(StayAlive);
+         ButtonSoundHandle(StayAlive);
       }
       let m = 0;
       
@@ -575,15 +581,22 @@
 
       addEventListener('keydown', (e) => {
         if (e.key === 'ArrowDown' && !SM_onScreen && portActivated) {
+            if (!mouseOnMainMenuButtons) {
             e.preventDefault();
-            goUpwards();}
+            goUpwards();} else {
+             WIP(); setTimeout(() => {Warning.textContent = 'Seu mouse está no caminho!'}, 1);
+            }}
 
         else if (e.key === 'ArrowUp' && !SM_onScreen && portActivated) { /* nota pra mim mesmo, lembra de adicionar mais condicionais quando for necessario */
+            if (!mouseOnMainMenuButtons) {
             e.preventDefault();
-            goDownwards();
+            goDownwards();} else {
+             WIP(); setTimeout(() => {Warning.textContent = 'Seu mouse está no caminho!'}, 1);
+            }
         }
 
         else if (e.key === 'Enter' && !SM_onScreen) {
+            if (!mouseOnMainMenuButtons) {
             e.preventDefault();
             if (portActivated) {
             const currentPseudo = document.getElementById(`AccessBT${m}`);
@@ -593,7 +606,9 @@
                 currentPseudo.className = 'mainButtonsBG-PseudoHover';
             }, 70);
             if (m === 2 || m === 3 || m === 4) {WIP()}}
-            else {SFUclose();}
+            else {SFUclose();}} else {
+             WIP(); setTimeout(() => {Warning.textContent = 'Seu mouse está no caminho!'}, 1);
+            }
 
         } else if (e.key === 'X' || e.key === 'x' || e.key === 'Backspace') {
             e.preventDefault();
@@ -647,10 +662,19 @@
        /* função temporaria pra alguns botões quando algo nao estiver pronto ainda */
 
        let WIP_Running = false;
+       const WIP_insidetext = Warning.textContent;
 
        function WIP() {
-        if (WIP_Running) {} else {
-            WIP_Running = true;
+        if (WIP_Running) {
+            Warning.className = 'WarningRE';
+            Warning.style.color = 'black';
+            setTimeout(() => {Warning.className = 'usualButton'
+                              Warning.style.color = 'white';
+            }, 1000);
+        } else {
+            if (Warning.textContent !== WIP_insidetext) {Warning.textContent = WIP_insidetext}
+            setTimeout(() => {
+            WIP_Running = true;}, 1);
         ButtonSoundHandle(FailSFX)
         Warning.style.display = 'block';
         setTimeout(() => {
@@ -700,7 +724,6 @@
         const StayAlive = new Audio('https://file.garden/aq_0Fg8cibtOL7XF/REZERO/RE-StayAlive-Instrumental.mp3');
         StayAlive.volume = 0.3;
         StayAlive.loop = true;
-
     </script>
 </body>
 <html>

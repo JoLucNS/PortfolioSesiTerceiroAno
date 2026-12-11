@@ -31,3 +31,6 @@ Eu:
  - Deixei os botões do Sobre Mim mais bonitos. \
 \
 Bem, isso é tudo por hoje.
+
+# Dia 11/12/2026
+Eu refiz uma coisa que tava querendo colocar: um visualizador de música. Eu aprendi como fazer ontem, e fiquei sem vontade de colocar pois o estilo não combinava. Não sei se vou manter, mas tá ai!

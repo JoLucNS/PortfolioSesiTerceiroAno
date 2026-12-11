@@ -22,7 +22,7 @@ Isso é tudo que eu me lembro do topo da minha cabeça. \
 Eu acho que retiro o que disse no Dia 4/12/2026. O layout do menu vai ser mantido, mas eu vou trocar as imagens que passam na tela por meus proprios desenhos.
 
 # Dia 10/12/2026 
-Eu não fiz tudo o que eu colocar aqui **hoje**, foram coisas dos dias passados também. \
+Eu não fiz tudo o que eu colocar aqui ***hoje***, foram coisas dos dias passados também. \
 Eu:
  - Adicionei um alerta que explica porque certas coisas não funcionam (exemplo: botão de materias);
  - Adicionei uma música;

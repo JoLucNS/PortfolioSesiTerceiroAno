@@ -773,7 +773,7 @@
         const SVcontext = SoundVis.getContext('2d');
         const audioContext = new window.AudioContext();
         const analyser = audioContext.createAnalyser();
-        analyser.fftSize = 2048;
+        analyser.fftSize = 512;
         const musicSource = audioContext.createMediaElementSource(StayAlive);
         musicSource.connect(analyser);
         analyser.connect(audioContext.destination);

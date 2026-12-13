@@ -38,6 +38,8 @@
         #SobreMimPopUp {
             line-height: 1.4;
             text-align: center;
+            place-content: center;
+            justify-content: center;
             z-index: 5;
             height: 95%;
             width: 95%;
@@ -58,6 +60,17 @@
             from {height: 95%; width: 95%;}
             50% {height: 95%; width: 1%;}
             to {height: 0%; width: 0%;}
+        }
+        #SobreMimPopUp p, #SobreMimPopUp h1, #SobreMimPopUp h2, #SobreMimPopUp hr {
+            animation: scrolling linear both;
+            animation-duration: auto;
+            animation-timeline: view();
+        }
+        @keyframes scrolling {
+            from {opacity: 0;}
+            20% {opacity: 1;}
+            90% {opacity: 1;}
+            to {opacity: 0;}
         }
         #SobreMimPopUp p {
             font-family: Georgia, 'Times New Roman', Times, serif;
@@ -236,41 +249,6 @@
         #mainMenu:has(.mainButtonsBG-PseudoHover) .mainButtonsBG:not(.mainButtonsBG-PseudoHover) {
             opacity: 0.5;
         }
-        .mainMenuButtons[data-tooltip]::after {
-            opacity: 0;
-            transition: all 0.4s ease;
-            position: absolute;
-            font-size: 18px;
-            width: max-content;
-            height: max-content;
-            left: calc(100% + 10px);
-            border-radius: 10px;
-            padding: 20px 15px;
-            background: linear-gradient(0deg,rgb(85, 90, 105), rgb(56, 54, 92));
-            border: rgb(85, 90, 105) 3px solid;
-            color: white;
-            inset: 0;
-            margin: 10px;
-            content: '↰';
-        }
-        .mainButtonsBG:hover .mainMenuButtons[data-tooltip]::after {
-            content: '↰';
-            transition-delay: 0.6s;
-            opacity: 1;
-            left: calc(100% + 40px);
-        }
-        .mainButtonsBG-PseudoHover .mainMenuButtons[data-tooltip]::after {
-            content: '↰';
-            transition-delay: 0.6s;
-            opacity: 1;
-            left: calc(100% + 40px);
-        }
-        .mainButtonsBG-PseudoActive .mainMenuButtons[data-tooltip]::after {
-            content: '↰';
-            transition-delay: 0.6s;
-            opacity: 1;
-            left: calc(100% + 40px);
-        }
         @keyframes fading {
             from {opacity: 0.25;}
             50% {opacity: 1;}
@@ -301,6 +279,7 @@
             outline: 7px solid rgb(255, 213, 134);
         }
         .SMBHolder {
+            height: 100px;
             position: sticky;
             gap: 10px;
             display: flex;
@@ -367,6 +346,7 @@
             z-index: 3;
             background: linear-gradient(0deg, black, transparent);
             height: 20%;
+            overflow: visible;
             top: 90%;
             transform: translate(-50%, -50%);
             mix-blend-mode: difference;
@@ -793,18 +773,18 @@
         const SVcontext = SoundVis.getContext('2d');
         const audioContext = new window.AudioContext();
         const analyser = audioContext.createAnalyser();
-        analyser.fftSize = 1024;
+        analyser.fftSize = 2048;
         const musicSource = audioContext.createMediaElementSource(StayAlive);
         musicSource.connect(analyser);
         analyser.connect(audioContext.destination);
-        const dpr = window.devicePixelRatio || 1;
-        const width = SoundVis.clientWidth;
-        const height = SoundVis.clientHeight;
+        let dpr = window.devicePixelRatio || 1;
+        let width = SoundVis.clientWidth;
+        let height = SoundVis.clientHeight;
 
         function resizeCanvas() {
-        const dpr = window.devicePixelRatio;
-        const width = SoundVis.clientWidth;
-        const height = SoundVis.clientHeight;
+        dpr = window.devicePixelRatio;
+        width = SoundVis.clientWidth;
+        height = SoundVis.clientHeight;
         
         SoundVis.width = Math.round(width * dpr);
         SoundVis.height = Math.round(height * dpr);
@@ -816,10 +796,11 @@
             resizeCanvas();
             const bufferLength = analyser.frequencyBinCount;
             const data = new Uint8Array(analyser.fftSize);
+            
 
             function draw() {
                 const centerY = height/2;
-                const amplitude = height;
+                const amplitude = height * 0.8;
 
             analyser.getByteTimeDomainData(data);
 

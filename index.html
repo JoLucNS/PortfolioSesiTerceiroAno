@@ -357,12 +357,30 @@
             place-content: center;
             justify-content: center;
             z-index: 100;
-            width: 70%;
-            height: 60%;
+            width: 80%;
+            height: 70%;
             opacity: 0;
             background: black;
             border: 2px solid transparent;
             border-image: linear-gradient(45deg, white, white, transparent, white, white) 1;
+        }
+        #Settings hr {
+            height: 4px;
+            border: none;
+            width: 95%;
+            background: linear-gradient(90deg, white, transparent, transparent, white);
+        }
+        #Settings input{
+         cursor: grab;
+         accent-color: white;
+        }
+        #Settings input:active {
+            cursor: grabbing;
+            animation: 0.3s infinite alternate ease fadingInput;
+        }
+        @keyframes fadingInput {
+            from {accent-color: rgb(175, 175, 175);}
+            to {accent-color: white;}
         }
     </style>
 </head>
@@ -450,7 +468,19 @@
 
     <div id="Settings">
         <button id="exitSettings" class="usualButton" style="position: fixed; top: 10px; right: 10px;" onmouseenter="ButtonSoundHandle(HoverSFX)" onclick="SettingsClose()">X</button>
-        <p>desculpa, nada aqui ainda</p>
+
+        <p>essa aba é a mais provavel a sofrer fortes alterações</p>
+        <br>
+
+        <h1>VOLUME</h1>
+        <hr>
+        <br>
+        <h2>MUSICAS</h2>
+        <input id="musicSlider" type="range" value="20" max="100" min="0"><h4 id="musicValue">20%</h4>
+
+        <br>
+        <h2>EFEITOS SONOROS</h2>
+        <input id="sfxSlider" type="range" value="80" max="100" min="0"><h4 id="sfxValue">80%</h4>
     </div>
 
     <!--meu preloader super esforçado e nada preguiçoso, se voce abriu o inspect e vinher falar mal eu vou soltar raios dos olhos-->
@@ -473,6 +503,10 @@
       const showCurrent = document.getElementById('showCurrent');
       const SoundVis = document.getElementById('SoundVis');
       const Settings = document.getElementById('Settings');
+      const musicSlider = document.getElementById('musicSlider');
+      const musicValue = document.getElementById('musicValue');
+      const sfxSlider = document.getElementById('sfxSlider');
+      const sfxValue = document.getElementById('sfxValue');
 
       /* algumas variaveis */
       
@@ -766,6 +800,25 @@
         const FailSFX = new Audio('https://file.garden/aq_0Fg8cibtOL7XF/REZERO/RE-FailSound.MP3');
         FailSFX.volume = 0.8;
         FailSFX.loop = false;
+         
+        /* slider de efeitos sonoros */
+        sfxSlider.addEventListener('input', () => {
+            HoverSFX.volume = sfxSlider.value / 100;
+            ClickSFX.volume = sfxSlider.value / 100;
+            CloseSFX.volume = sfxSlider.value / 100;
+            ZoomInSFX.volume = sfxSlider.value / 100;
+            ZoomOutSFX.volume = sfxSlider.value / 100;
+            FailSFX.volume = sfxSlider.value / 100;
+
+            sfxValue.textContent = sfxSlider.value + '%'
+        });
+
+        /* slider de musicas */
+        musicSlider.addEventListener('input', () => {
+            StayAlive.volume = musicSlider.value / 100;
+
+            musicValue.textContent = musicSlider.value + '%';
+        })
 
         /* lista de músicas */ 
 
@@ -832,7 +885,7 @@
             SVcontext.stroke();
             requestAnimationFrame(draw);
             }
-            draw();
+           draw();
         }
 
     </script>

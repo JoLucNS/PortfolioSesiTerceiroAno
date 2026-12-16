@@ -4,9 +4,891 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rezero PORTFÓLIO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&display=swap" rel="stylesheet"/>
+    <style>
+        *  {
+         transition: all 0.4s ease;
+         font-family: 'cinzel', sans-serif;
+         margin: 0;
+         padding: 0;
+         scroll-behavior: smooth;
+         overflow: hidden;
+         place-items: center;
+         justify-items: center;
+        }
+        body {
+            background: black;
+        }
+        ::selection {
+            background-color: rgba(255, 166, 0, 0.522);
+        }
+        #mainMenu, #screenForUse, #screenForUse::before, #SobreMimPopUp, #mainMenuBG, #SoundVis, #Settings {
+         background: black;
+         color: white;
+         position: fixed;
+         top: 50%;
+         left: 50%;
+         transform: translate(-50%, -50%);
+         height: 100%;
+         width: 100%;
+        }
+        #mainMenuBG {
+         z-index: 2;
+        }
+        #SobreMimPopUp {
+            line-height: 1.4;
+            text-align: center;
+            place-content: center;
+            justify-content: center;
+            z-index: 5;
+            height: 95%;
+            width: 95%;
+            border: 2px solid transparent;
+            border-image: linear-gradient(45deg, white, white, transparent, white, white) 1;
+            display: none;
+            overflow: scroll;
+            overflow-x: hidden;
+            scrollbar-width: thin;
+            scrollbar-color: rgb(255,255,255, 0.4) transparent;
+        }
+        @keyframes open {
+            from {height: 0%; width: 0%;}
+            50% {height: 95%; width: 1%;}
+            to {height: 95%; width: 95%;}
+        }
+        @keyframes close {
+            from {height: 95%; width: 95%;}
+            50% {height: 95%; width: 1%;}
+            to {height: 0%; width: 0%;}
+        }
+        #SobreMimPopUp p, #SobreMimPopUp h1, #SobreMimPopUp h2, #SobreMimPopUp hr {
+            animation: scrolling ease both;
+            animation-duration: auto;
+            animation-timeline: view();
+        }
+        @keyframes scrolling {
+            from {opacity: 0;}
+            20% {opacity: 1;}
+            90% {opacity: 1;}
+            to {opacity: 0;}
+        }
+        #SobreMimPopUp p {
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            position: relative;
+            max-width: 80%;
+            min-width: 0;
+            margin: 10px;
+            font-size: 18px;
+        }
+        #SobreMimPopUp h1 {
+            position: relative;
+            margin: 10px;
+            padding: 10px 60px;
+            font-size: 26px;
+            border: 2px solid transparent;
+            border-image: linear-gradient(90deg, transparent, white, white, white, white, transparent) 1;
+            background: linear-gradient(90deg, transparent, orange, orange, orange, orange, transparent);
+            text-shadow: 2px 0px black, -2px 0px black, 0px 2px black, 0px -2px black;
+        }
+        #SobreMimPopUp hr {
+            border: 2px solid black;
+            border-image: linear-gradient(120deg, white,transparent, white, white, transparent, white) 1;
+            width: 95%;
+            margin: 10px;
+            padding: 1px 10px;
+            background: black;
+        }
+        #mainMenu {
+            display: flex;
+            flex-direction: column;
+            isolation: isolate;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 30px;
+            background: linear-gradient(90deg,black, black, transparent);
+            z-index: 3;
+        }
+        #screenForUse {
+            display: grid;
+            z-index: 100;
+            background: radial-gradient(circle, rgb(46, 46, 46) 30%, black, black, black);
+        }
+        .screenTexts, #Instructions, #showCurrent {
+            position: relative;
+            font-family: 'Cinzel', sans-serif;
+            font-size: 30px;
+            color: white;
+            text-shadow: 2px 0px black, -2px 0px black, 0px 2px black, 0px -2px black;
+            animation: fading 1.5s infinite;
+        }
+        #Instructions, #showCurrent {
+            animation: none;
+            display: inline-flex;
+            position: fixed;
+            font-size: 12px;
+            color: white;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 10px;
+        }
+        #Instructions {
+            z-index: 5;
+            left: 50%;
+            column-gap: 2px;
+        }
+        #showCurrent {
+            padding: 10px 60px;
+            font-size: 25px;
+            font-weight: 600;
+            top: 24px;
+            z-index: 50;
+            bottom: auto;
+            border: 2px solid transparent;
+            mix-blend-mode: screen;
+            border-image: linear-gradient(90deg, transparent, white, white, white, white, transparent) 1;
+            color: white;
+            background: linear-gradient(90deg, transparent, orange, orange, orange, orange, transparent);
+        }
+        #showCurrent::before {
+            content: '';
+            inset: 0;
+            z-index: -1;
+            height: 60%;
+            width: 100%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            position: absolute;
+            background: linear-gradient(90deg, transparent, rgb(0,0,0,0.4), rgb(0,0,0,0.4), transparent);
+        }
+        .mainMenuButtons, .mainButtonsBG::before, .mainButtonsBG-PseudoHover::before, .mainButtonsBG-PseudoActive::before {
+            text-shadow: 0 0 4px black, 0 0 4px black, 0 0 4px black;
+            padding: 10px;
+            position: relative;
+            cursor: pointer;
+            background: none;
+            overflow: visible;
+            border: none;
+            font-size: 28px;
+            margin-left: 70px;
+            justify-self: left;
+            color: white;
+        }
+        .mainButtonsBG:hover .mainMenuButtons, .mainButtonsBG-PseudoHover .mainMenuButtons, .mainButtonsBG-PseudoActive .mainMenuButtons {
+            margin-left: 100px;
+            color: white;
+            font-size: 54px;
+            font-weight: 600;
+            transform: skewX(-10deg);
+        }
+        .mainButtonsBG-PseudoHover, .mainButtonsBG-PseudoActive {
+            width: 100%;
+            cursor: pointer;
+            height: max-content;
+        }
+        .mainButtonsBG:active, .mainButtonsBG:active::before, .mainButtonsBG-PseudoActive, .mainButtonsBG-PseudoActive::before {
+            transition: background-size 0.1s ease, all 0.1s ease!important;
+            padding: 40px 20px!important;
+        }
+        .mainButtonsBG, .mainButtonsBG-PseudoHover, .mainButtonsBG-PseudoActive{
+            position: relative;
+            width: 100%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            background-repeat: no-repeat;
+            background-size: 1% 100%;
+            background-image: linear-gradient(90deg, transparent, orange, orange, orange, orange, transparent, transparent);
+            height: max-content;
+            transition: background-size 0.4s ease, all 0.4s ease;
+        }
+        .mainButtonsBG:hover, .mainButtonsBG-PseudoHover, .mainButtonsBG-PseudoActive {
+            background-size: 100% 100%;
+            border-image: linear-gradient(90deg, transparent, white, white, white, white, transparent, transparent) 1;
+            mix-blend-mode:screen;
+        }
+        .mainButtonsBG::before, .mainButtonsBG-PseudoHover::before, .mainButtonsBG-PseudoActive::before{
+            content: attr(name) "   " attr(name) "   ";
+            transition: all 0.4s ease;
+            white-space: nowrap;
+            margin-left: 0;
+            top: 50%;
+            pointer-events: none;
+            width: max-content;
+            filter: blur(1.5px);
+            position: absolute;
+            pointer-events: none;
+            transform: skewX(-10deg) translate(-50%, -50%);
+            background: black;
+            padding: 10px 10px;
+            color: orange;
+            height: fit-content;
+            text-shadow: none;
+            opacity: 0;
+        }
+        .mainButtonsBG:hover::before, .mainButtonsBG-PseudoHover::before, .mainButtonsBG-PseudoActive::before {
+            opacity: 0.4;
+            animation: slide 10s linear infinite;
+        }
+        @keyframes slide {
+            from {transform: skewX(-10deg)  translate(-50%, -50%);}
+            to {transform: skewX(-10deg)  translate(0%, -50%);}
+        }
+        
+        .mainButtonsBG:hover + .mainButtonsBG .mainMenuButtons, .mainButtonsBG:has(+ .mainButtonsBG:hover) .mainMenuButtons{
+            transform: skewX(-5deg);
+            font-size: 30px;
+            margin-left: 85px;
+        }
+        .mainButtonsBG-PseudoHover + .mainButtonsBG .mainMenuButtons, .mainButtonsBG:has(+ .mainButtonsBG-PseudoHover) .mainMenuButtons {
+            transform: skewX(-5deg);
+            font-size: 30px;
+            margin-left: 85px;
+        }
+        #mainMenu:has(.mainButtonsBG:hover) .mainButtonsBG:not(:hover),
+        #mainMenu:has(.mainButtonsBG-PseudoHover) .mainButtonsBG:not(.mainButtonsBG-PseudoHover) {
+            opacity: 0.5;
+        }
+        @keyframes fading {
+            from {opacity: 0.25;}
+            50% {opacity: 1;}
+            to {opacity: 0.25;}
+        }
+        .usualButton, .SMButton {
+            cursor: pointer;
+            overflow: visible;
+            font-size: 20px;
+            position: relative;
+            background: black;
+            border: 2px solid black;
+            border-image: linear-gradient(45deg, white, white, transparent, white, white) 1;
+            padding: 10px 20px;
+            outline: 2px solid black;
+            color: white;
+        }
+        .usualButton:hover, .SMButton:hover {
+            box-shadow: 0 0 0 4px black;
+            outline: 2px solid orange;
+            text-shadow: 2px 0px black, -2px 0px black, 0px 2px black, 0px -2px black;
+            background: orange;
+            border-image: linear-gradient(60deg, black, black, transparent, black, black) 1;
+        }
+        .usualButton:active, .SMButton:active {
+            transition: all 0.1s ease;
+            background: rgb(255, 213, 134);
+            outline: 7px solid rgb(255, 213, 134);
+        }
+        .SMBHolder {
+            height: 100px;
+            position: sticky;
+            gap: 10px;
+            display: flex;
+            z-index: 10;
+            justify-content: flex-end;
+            top: 12px;
+            width: 100%;
+            margin: 12px;
+            margin-right: 30px;
+            box-sizing: border-box;
+            overflow: visible;
+        }
+        .SMButton {
+            position: relative;
+            transform: none;
+        }
+        .SMButton[data-tooltip]::after {
+            content: attr(data-tooltip);
+            transition: all 0.4s ease;
+            inset: 0;
+            opacity: 0;
+            position: absolute;
+            font-size: 18px;
+            width: max-content;
+            background: black;
+            border: 2px solid white;
+            border-image: linear-gradient(45deg, white, white, transparent, white, white) 1;
+            height: max-content;
+            left: calc(100% - 50px);
+            top: 100%;
+        }
+        #Warning {
+            pointer-events: none;
+            top: 10%;
+            transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55), opacity 1s linear, color 0.3s ease, border-image 0.3s ease;
+            position: absolute;
+            left: 50%;
+            transform: translate(-50%, -50%) translateY(-1000px);
+            opacity: 0;
+            display: none;
+            z-index: 1000;
+        }
+        .SMButton[data-tooltip]:hover::after {
+            opacity: 1;
+            transition-delay: 0.5s;
+            left: calc(100% - 90px);
+            top: calc(100% + 30px);
+        }
+        .keyboard1 {
+            display: inline-flex!important;
+            font-family: 'Courier New', Courier, monospace;
+            background: linear-gradient(0deg,rgb(85, 90, 105), rgb(56, 54, 92));
+            border: rgb(85, 90, 105) 3px solid;
+            color: white;
+            font-size: 34px;
+            padding: 5px 10px;
+            place-content: center;
+            justify-content: center;
+            margin: 10px;
+            border-radius: 10px;
+            transform: rotateX(30deg);
+        }
+        #SoundVis {
+            z-index: 3;
+            background: linear-gradient(0deg, black, transparent);
+            height: 20%;
+            overflow: visible;
+            top: 90%;
+            transform: translate(-50%, -50%);
+
+        }
+        #Settings {
+            display: none;
+            flex-direction: column;
+            place-content: center;
+            justify-content: center;
+            z-index: 100;
+            width: 80%;
+            height: 70%;
+            opacity: 0;
+            background: black;
+            border: 2px solid transparent;
+            border-image: linear-gradient(45deg, white, white, transparent, white, white) 1;
+        }
+        #Settings hr {
+            height: 4px;
+            border: none;
+            width: 95%;
+            background: linear-gradient(90deg, white, transparent, transparent, white);
+        }
+        #Settings input{
+         cursor: grab;
+         accent-color: white;
+        }
+        #Settings input:active {
+            cursor: grabbing;
+            animation: 0.3s infinite alternate ease fadingInput;
+        }
+        @keyframes fadingInput {
+            from {accent-color: rgb(175, 175, 175);}
+            to {accent-color: white;}
+        }
+    </style>
 </head>
 <body>
-    <p>temporariamente inativo pra algumas mudanças</p>
-    <h1>volta em alguns minutos!</h1>
+
+    <div id="Warning" class="usualButton">
+        <p>Ainda não foi feito</p>
+    </div>
+
+    <!-- avisos, animações etc -->
+    <div id="screenForUse" onclick="SFUclose()">
+       <p class="screenTexts" style="align-self: last baseline;">TUDO que voce ver aqui é temporario, e é so placeholder. <br> <br> CLIQUE EM QUALQUER LUGAR, ou pressione enter
+       </p>
+    </div>
+    <!-- menu principal, desculpa pelos nomes gigantes KKKKK ta uma bagunça -->
+     <img id="mainMenuBG" src="https://file.garden/aq_0Fg8cibtOL7XF/REZERO/subaruPlaceholder.gif"></img>
+    <div id="mainMenu">
+        <p id="showCurrent">PORTFÓLIO</p>
+        <div class="mainButtonsBG" 
+        name="SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM SOBRE MIM"
+         id="AccessBT1" onmouseenter="ButtonSoundHandle(HoverSFX)" onclick="SMopen()"><button data-tooltip="Conheça mais sobre mim" class="mainMenuButtons">SOBRE MIM</button></div>
+
+        <div class="mainButtonsBG"
+        name="MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS"
+        id="AccessBT2"  onmouseenter="ButtonSoundHandle(HoverSFX)" onclick="WIP()"><button data-tooltip="Veja minhas atividades" class="mainMenuButtons">MATÉRIAS</button></div>
+
+        <div class="mainButtonsBG"
+        name="CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES"
+        id="AccessBT3"  onmouseenter="ButtonSoundHandle(HoverSFX)" onclick="SettingsOpen()"><button data-tooltip="Ajuste preferências" class="mainMenuButtons">CONFIGURAÇÕES</button></div>
+
+        <div class="mainButtonsBG"
+        name="SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR SAIR "
+        id="AccessBT4"  onmouseenter="ButtonSoundHandle(HoverSFX)" onclick="WIP(); setTimeout(() => {Warning.textContent = 'Não';}, 4);"><button data-tooltip="Sair do portfólio" class="mainMenuButtons">SAIR</button></div>
+        <canvas id="SoundVis"></canvas>
+        <p id="Instructions">
+           <span class="keyboard1">&DownArrow;</span> Para descer
+           <span class="keyboard1">&UpArrow;</span> Para subir
+           <br>
+        </p>
+    </div>
+
+    <!-- sobre mim -->
+    <div id="SobreMimPopUp">
+        <div class="SMBHolder">
+        <button class="SMButton" onmouseenter="ButtonSoundHandle(HoverSFX)" data-tooltip="Tela Cheia" 
+        onclick="if(SobreMimPopUp.style.display === 'block' && SobreMimPopUp.style.width === '95%'){makeSMFullscreen()} else {makeSM_APopUp()}">⛶</button>
+        <button class="SMButton" onmouseenter="ButtonSoundHandle(HoverSFX)" data-tooltip="Fechar" onclick="SMclose()">X</button>
+    </div>
+      <h1>SOBRE MIM</h1>
+      <p>oi sou joao oooo sim sim sim</p>
+      <br>
+      <p>vai ter muita coisa diferente aqui, eu so to testando por ora.</p>
+      <br>
+      <h1>QUALIDADES</h1>
+      <h2>BOAS</h2>
+      <p>ok</p>
+      <br>
+      <hr>
+      <h2>RUINS</h2>
+      <p>ko</p>
+      <br>
+
+      <h1>CONQUISTAS</h1>
+      <br>
+      <p>aprender o abc aos 16</p>
+      <br>
+
+      <h1>OBJETIVOS</h1>
+      <br>
+      <p>parar de usar chupeta</p>
+      <br>
+
+      <h1>alguns comentarios</h1>
+      <br>
+      <p>eu to fazendo isso desde dezembro de 2026, comecei dia 4. to muito orgulhoso doq fiz, e so de olhar esse menu de inicio eu acho que esse portfolio vai ser muito melhor doq o do segundo ano</p>
+      <br>
+      <p>ja que voce chegou cedo, se quiser assistir re:zero eu recomendo muito, mas o inicio pode ser difiicl de engolir kkkk. mas serio, vale a pena. e uma obra de arte</p>
+      <br>
+      <p>se estiver se perguntando, a musica tocando é 'Stay Alive', o instrumental dela.</p>
+      <br>
+      <br>
+    </div>
+
+    <!-- configurações -->
+
+    <div id="Settings">
+        <button id="exitSettings" class="usualButton" style="position: fixed; top: 10px; right: 10px;" onmouseenter="ButtonSoundHandle(HoverSFX)" onclick="SettingsClose()">X</button>
+
+        <p>essa aba é a mais provavel a sofrer fortes alterações</p>
+        <br>
+
+        <h1>VOLUME</h1>
+        <hr>
+        <br>
+        <h2>MUSICAS</h2>
+        <input id="musicSlider" type="range" value="20" max="100" min="0"><h4 id="musicValue">20%</h4>
+
+        <br>
+        <h2>EFEITOS SONOROS</h2>
+        <input id="sfxSlider" type="range" value="50" max="100" min="0"><h4 id="sfxValue">50%</h4>
+    </div>
+
+    <!--meu preloader super esforçado e nada preguiçoso, se voce abriu o inspect e vinher falar mal eu vou soltar raios dos olhos-->
+<img width="0" src="https://file.garden/aq_0Fg8cibtOL7XF/REZERO/subaruPlaceholder.gif" height="0" preload="auto" muted style="display: none;"></img>
+<img width="0" src="https://file.garden/aq_0Fg8cibtOL7XF/REZERO/RE-PlaceholderRemake3.png" height="0" preload="auto" muted style="display: none;"></img>
+<img width="0" src="https://file.garden/aq_0Fg8cibtOL7XF/REZERO/RE-PlaceholderRemake2.png" height="0" preload="auto" muted style="display: none;"></img>
+
+    <script>
+        /* elementos */
+      const Warning = document.getElementById('Warning');
+      const screenForUse = document.getElementById('screenForUse');
+      const mainMenu = document.getElementById('mainMenu');
+      const mainMenuBG = document.getElementById('mainMenuBG');
+      const SobreMimPopUp = document.getElementById('SobreMimPopUp');
+      const AccessBT1 = document.getElementById('AccessBT1');
+      const AccessBT2 = document.getElementById('AccessBT2');
+      const AccessBT3 = document.getElementById('AccessBT3');
+      const AccessBT4 = document.getElementById('AccessBT4');
+      const mainButtonsBG = document.getElementsByClassName('mainButtonsBG');
+      const showCurrent = document.getElementById('showCurrent');
+      const SoundVis = document.getElementById('SoundVis');
+      const Settings = document.getElementById('Settings');
+      const musicSlider = document.getElementById('musicSlider');
+      const musicValue = document.getElementById('musicValue');
+      const sfxSlider = document.getElementById('sfxSlider');
+      const sfxValue = document.getElementById('sfxValue');
+
+      /* algumas variaveis */
+      
+      /* nome longo kkkkkk mas plmns ta na cara oq faz */
+      let mouseOnMainMenuButtons = false
+      let portActivated = false;
+      let SM_onScreen = false;
+      let Settings_onScreen = false;
+      
+      function SFUclose() {
+        portActivated = true;
+        screenForUse.style.opacity = '0';
+        setTimeout(() => {screenForUse.style.display = 'none';}, 400);
+         audioContext.resume().then(() => StayAlive.play()).then(() => drawform()).catch(error => {WIP(); Warning.textContent = `Algo deu errado: ${error}`});
+      }
+      let m = 0;
+      
+      Array.from(mainButtonsBG).forEach((BGs) => {
+         BGs.addEventListener('mouseenter', () => {
+            mouseOnMainMenuButtons = true;
+         m = 0;
+         AccessBT1.className = 'mainButtonsBG';
+         AccessBT2.className = 'mainButtonsBG';
+         AccessBT3.className = 'mainButtonsBG';
+         AccessBT4.className = 'mainButtonsBG';
+         showCurrent.textContent = BGs.querySelector('.mainMenuButtons').dataset.tooltip;
+         if (BGs === AccessBT1) {
+            mainMenuBG.style.opacity = '0';
+            setTimeout(() => {
+            mainMenuBG.src = 'https://file.garden/aq_0Fg8cibtOL7XF/REZERO/RE-PlaceholderRemake3.png';
+            mainMenuBG.style.opacity = '1'}, 400);}
+            else {
+            mainMenuBG.style.opacity = '0';
+            setTimeout(() => {
+            mainMenuBG.src = 'https://file.garden/aq_0Fg8cibtOL7XF/REZERO/RE-PlaceholderRemake2.png';
+            mainMenuBG.style.opacity = '1'}, 400);}
+         });
+         BGs.addEventListener('mouseleave', () => {
+            mouseOnMainMenuButtons = false;
+            setTimeout(() => {
+                if (!mouseOnMainMenuButtons && showCurrent.textContent !== 'PORTFÓLIO'){
+                    showCurrent.style.color = 'transparent';
+                    mainMenuBG.style.opacity = '0';
+                    showCurrent.style.textShadow = 'none';
+            setTimeout(() => {showCurrent.textContent = 'PORTFÓLIO'; 
+            mainMenuBG.src = 'https://file.garden/aq_0Fg8cibtOL7XF/REZERO/subaruPlaceholder.gif';
+                mainMenuBG.style.opacity = '1';
+            showCurrent.style.textShadow = '2px 0px black, -2px 0px black, 0px 2px black, 0px -2px black';
+            showCurrent.style.color = 'white'}, 400);}}, 1000);
+         });
+      });
+      /* primeira tela */
+      function goUpwards() {
+         ButtonSoundHandle(HoverSFX);
+         m++
+         AccessBT1.className = 'mainButtonsBG';
+         AccessBT2.className = 'mainButtonsBG';
+         AccessBT3.className = 'mainButtonsBG';
+         AccessBT4.className = 'mainButtonsBG';
+         if (m === 1) {
+            mainMenuBG.style.opacity = '0';
+            setTimeout(() => {
+            mainMenuBG.src = 'https://file.garden/aq_0Fg8cibtOL7XF/REZERO/RE-PlaceholderRemake3.png';
+            mainMenuBG.style.opacity = '1'}, 400);
+         } else if (m === 2 || m === 3 || m === 4) {
+            mainMenuBG.style.opacity = '0';
+            setTimeout(() => {
+            mainMenuBG.src = 'https://file.garden/aq_0Fg8cibtOL7XF/REZERO/RE-PlaceholderRemake2.png';
+            mainMenuBG.style.opacity = '1'}, 400);
+         }
+            if (m < 5) {
+         const currentPseudo = document.getElementById(`AccessBT${m}`);
+         currentPseudo.className = 'mainButtonsBG-PseudoHover';
+        showCurrent.textContent = currentPseudo.querySelector('.mainMenuButtons').dataset.tooltip} 
+         else if (m >= 5) {m = 0;
+         setTimeout(() => {
+                if (m === 0 && showCurrent.textContent !== 'PORTFÓLIO'){
+                    showCurrent.style.color = 'transparent';
+                    showCurrent.style.textShadow = 'none';
+                    mainMenuBG.style.opacity = '0';
+            setTimeout(() => {showCurrent.textContent = 'PORTFÓLIO'; 
+            mainMenuBG.src = 'https://file.garden/aq_0Fg8cibtOL7XF/REZERO/subaruPlaceholder.gif';
+                mainMenuBG.style.opacity = '1';
+            showCurrent.style.textShadow = '2px 0px black, -2px 0px black, 0px 2px black, 0px -2px black';
+            showCurrent.style.color = 'white'}, 400);}}, 1000);}}
+
+      function goDownwards() {
+        ButtonSoundHandle(HoverSFX);
+         m--
+         AccessBT1.className = 'mainButtonsBG';
+         AccessBT2.className = 'mainButtonsBG';
+         AccessBT3.className = 'mainButtonsBG';
+         AccessBT4.className = 'mainButtonsBG';
+         if (m === 1) {
+            mainMenuBG.style.opacity = '0';
+            setTimeout(() => {
+            mainMenuBG.src = 'https://file.garden/aq_0Fg8cibtOL7XF/REZERO/RE-PlaceholderRemake3.png';
+            mainMenuBG.style.opacity = '1'}, 400);
+         } else if (m === 2 || m === 3 || m === 4) {
+            mainMenuBG.style.opacity = '0';
+            setTimeout(() => {
+            mainMenuBG.src = 'https://file.garden/aq_0Fg8cibtOL7XF/REZERO/RE-PlaceholderRemake2.png';
+            mainMenuBG.style.opacity = '1'}, 400);
+         }
+            if (m > 0) {
+         const currentPseudo = document.getElementById(`AccessBT${m}`);
+         currentPseudo.className = 'mainButtonsBG-PseudoHover';
+        showCurrent.textContent = currentPseudo.querySelector('.mainMenuButtons').dataset.tooltip} 
+         else if (m <= 0) {m = 5;
+        setTimeout(() => {
+                if (m === 5 && showCurrent.textContent !== 'PORTFÓLIO') {
+                    showCurrent.style.color = 'transparent';
+                    showCurrent.style.textShadow = 'none';
+                    mainMenuBG.style.opacity = '0';
+            setTimeout(() => {showCurrent.textContent = 'PORTFÓLIO'; 
+            mainMenuBG.src = 'https://file.garden/aq_0Fg8cibtOL7XF/REZERO/subaruPlaceholder.gif';
+            mainMenuBG.style.opacity = '1';
+            showCurrent.style.textShadow = '2px 0px black, -2px 0px black, 0px 2px black, 0px -2px black';
+            showCurrent.style.color = 'white'}, 400);}}, 1000);}}
+
+      addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown' && !SM_onScreen && portActivated && !Settings_onScreen) {
+            if (!mouseOnMainMenuButtons) {
+            e.preventDefault();
+            goUpwards();} else {
+             WIP(); setTimeout(() => {Warning.textContent = 'Seu mouse está no caminho!'}, 4);
+            }}
+
+        else if (e.key === 'ArrowUp' && !SM_onScreen && portActivated && !Settings_onScreen) { /* nota pra mim mesmo, lembra de adicionar mais condicionais quando for necessario */
+            if (!mouseOnMainMenuButtons) {
+            e.preventDefault();
+            goDownwards();} else {
+             WIP(); setTimeout(() => {Warning.textContent = 'Seu mouse está no caminho!'}, 4);
+            }
+        }
+
+        else if (e.key === 'Enter' && !SM_onScreen && !Settings_onScreen) {
+            if (!mouseOnMainMenuButtons) {
+            e.preventDefault();
+            if (portActivated) {
+            const currentPseudo = document.getElementById(`AccessBT${m}`);
+            currentPseudo.click();
+            currentPseudo.className = 'mainButtonsBG-PseudoActive';
+            setTimeout(() => {
+                currentPseudo.className = 'mainButtonsBG-PseudoHover';
+            }, 70);
+            if (m === 2 || m === 4) {WIP()}}
+            if (m === 4) {setTimeout(() => {Warning.textContent = 'Não';}, 4);}
+            else {SFUclose();}} else {
+             WIP(); setTimeout(() => {Warning.textContent = 'Seu mouse está no caminho!'}, 4);
+            }
+
+        } else if (e.key === 'X' || e.key === 'x' || e.key === 'Backspace') {
+            e.preventDefault();
+            if (Settings.style.opacity !== '0') {SettingsClose();}
+            else if (SobreMimPopUp.style.width !== '0%') {SMclose();}
+        }
+      });
+
+       /* sobre mim e tals */
+       function SMopen() {
+        SettingsClose();
+        SM_onScreen = true;
+        mainMenu.style.pointerEvents = 'none';
+        ButtonSoundHandle(SelectSFX);
+        SobreMimPopUp.style.width = '95%';
+        SobreMimPopUp.style.height = '95%';
+        Array.from(SobreMimPopUp.children).forEach((content) => {
+            content.style.opacity = '0'
+        });
+        SobreMimPopUp.style.display = 'block';
+        SobreMimPopUp.style.animation = 'open 0.7s ease';
+        setTimeout(() => {
+            Array.from(SobreMimPopUp.children).forEach((content) => {
+            content.style.opacity = '1'
+        });
+        }, 800);
+       }
+       function SMclose() {
+        ButtonSoundHandle(CloseSFX);
+        SobreMimPopUp.style.width = '0%';
+        SobreMimPopUp.style.height = '0%';
+        Array.from(SobreMimPopUp.children).forEach ((content) => {
+            content.style.opacity = '0'
+        });
+        SobreMimPopUp.style.animation = 'close 0.7s ease';
+        setTimeout(() => {
+            SobreMimPopUp.style.display = 'none';
+            mainMenu.style.pointerEvents = 'auto';
+            SM_onScreen = false;
+        }, 700);
+       }
+       function makeSMFullscreen() {
+        ButtonSoundHandle(ZoomInSFX);
+        SobreMimPopUp.style.width = '100%';
+        SobreMimPopUp.style.height = '100%';
+       }
+       function makeSM_APopUp() {
+        ButtonSoundHandle(ZoomOutSFX);
+        SobreMimPopUp.style.width = '95%';
+        SobreMimPopUp.style.height = '95%';
+       }
+
+       /* mostrar configurações */
+
+       let mouseIsOutSettings;
+
+       function SettingsOpen() {
+        Settings_onScreen = true;
+        clearTimeout(mouseIsOutSettings);
+        ButtonSoundHandle(SelectSFX);
+        Settings.style.display = 'flex';
+        setTimeout(() => {
+            Settings.style.opacity = '1';
+        }, 1);
+       }
+       function SettingsClose() {
+        if (Settings.style.opacity === '1') {
+        ButtonSoundHandle(ZoomOutSFX);
+        Settings.style.opacity = '0'; 
+        setTimeout(() => {
+            Settings.style.display = 'none';
+            setTimeout(() => {Settings_onScreen = false;}, 40);
+        }, 400);}
+       }
+
+       Settings.addEventListener('mouseenter', () => {
+        clearTimeout(mouseIsOutSettings);
+       });
+
+       Settings.addEventListener('mouseleave', () => {
+        mouseIsOutSettings = setTimeout(SettingsClose, 1000);
+       });
+
+       /* função temporaria pra alguns botões quando algo nao estiver pronto ainda */
+
+       let WIP_Running = false;
+       const WIP_insidetext = Warning.textContent;
+
+       function WIP() {
+        if (WIP_Running) {
+            Warning.style.borderImage = 'linear-gradient(45deg, orange, orange, transparent, orange, orange) 1';
+            Warning.style.color = 'orange';
+            setTimeout(() => {Warning.style.borderImage = 'linear-gradient(45deg, white, white, transparent, white, white) 1';
+                              Warning.style.color = 'white';
+            }, 400);
+        } else {
+            if (Warning.textContent !== WIP_insidetext) {setTimeout(() => {Warning.textContent = WIP_insidetext}, 2);}
+            setTimeout(() => {
+            WIP_Running = true;}, 1);
+        ButtonSoundHandle(WarningSFX)
+        Warning.style.display = 'block';
+        setTimeout(() => {
+            Warning.style.opacity = 1;
+            Warning.style.transform = 'translate(-50%, -50%)';
+        }, 200);
+        setTimeout(() => {
+            Warning.style.opacity = 0;
+            Warning.style.transform = 'translate(-50%, -50%) translateY(-1000px)';
+        }, 3000);
+        setTimeout(() => {WIP_Running = false;
+            Warning.style.display = 'none';}, 4000);}
+       }
+
+       /* handlers de efeitos sonoros, musicas, e os efeitos sonoros aqui */
+       function ButtonSoundHandle(v) {
+        v.currentTime = 0;
+        v.play();
+       }
+
+        /* lista dos efeitos sonoros */
+        const HoverSFX = new Audio('https://file.garden/aq_0Fg8cibtOL7XF/REZERO/REZERO-HoverSFX-New.MP3');
+        HoverSFX.volume = 0.5;
+        HoverSFX.loop = false;
+
+        const SelectSFX = new Audio('https://file.garden/aq_0Fg8cibtOL7XF/REZERO/REZERO-SelectSFX.MP3'); // mudei o nome pra select, click vai ser outro
+        SelectSFX.volume = 0.5;
+        SelectSFX.loop = false;
+
+        const CloseSFX = new Audio('https://file.garden/aq_0Fg8cibtOL7XF/REZERO/REZERO-CloseSFX-New.MP3');  
+        CloseSFX.volume = 0.5;
+        CloseSFX.loop = false;
+
+        const ZoomInSFX = new Audio('https://file.garden/aq_0Fg8cibtOL7XF/REZERO/REZERO-ZoomInSFX.MP3');
+        ZoomInSFX.volume = 0.5;
+        ZoomInSFX.loop = false;
+
+        const ZoomOutSFX = new Audio('https://file.garden/aq_0Fg8cibtOL7XF/REZERO/REZERO-ZoomOutSFX.MP3');
+        ZoomOutSFX.volume = 0.5;
+        ZoomOutSFX.loop = false;
+
+        const WarningSFX = new Audio('https://file.garden/aq_0Fg8cibtOL7XF/REZERO/REZERO-WarningSFX.MP3');
+        WarningSFX.volume = 0.5;
+        WarningSFX.loop = false;
+         
+        /* slider de efeitos sonoros */
+        sfxSlider.addEventListener('input', () => {
+            HoverSFX.volume = sfxSlider.value / 100;
+            SelectSFX.volume = sfxSlider.value / 100;
+            CloseSFX.volume = sfxSlider.value / 100;
+            ZoomInSFX.volume = sfxSlider.value / 100;
+            ZoomOutSFX.volume = sfxSlider.value / 100;
+            WarningSFX.volume = sfxSlider.value / 100;
+
+            sfxValue.textContent = sfxSlider.value + '%'
+        });
+
+        /* slider de musicas */
+        musicSlider.addEventListener('input', () => {
+            StayAlive.volume = musicSlider.value / 100;
+
+            musicValue.textContent = musicSlider.value + '%';
+        })
+
+        /* lista de músicas */ 
+
+        /* visualizador de audio... eu aprendi a fazer dia 10, mas desisti de adicionar. dia 11 hoje eu to refazendo em outro estilo
+        aprendi com stack e um video no youtube, e aprendi com ia pra conectar o StayAlive no visualizador com */
+        const StayAlive = new Audio();
+        StayAlive.crossOrigin = 'anonymous';
+        StayAlive.src = 'https://file.garden/aq_0Fg8cibtOL7XF/REZERO/RE-StayAlive-Instrumental.mp3';
+        StayAlive.volume = 0.2;
+        StayAlive.loop = true;
+
+
+        const SVcontext = SoundVis.getContext('2d');
+        const audioContext = new window.AudioContext();
+        const analyser = audioContext.createAnalyser();
+        analyser.fftSize = 512;
+        const musicSource = audioContext.createMediaElementSource(StayAlive);
+        musicSource.connect(analyser);
+        analyser.connect(audioContext.destination);
+        let dpr = window.devicePixelRatio || 1;
+        let width = SoundVis.clientWidth;
+        let height = SoundVis.clientHeight;
+
+        function resizeCanvas() {
+        dpr = window.devicePixelRatio;
+        width = SoundVis.clientWidth;
+        height = SoundVis.clientHeight;
+        
+        SoundVis.width = Math.round(width * dpr);
+        SoundVis.height = Math.round(height * dpr);
+        SVcontext.setTransform(dpr, 0,0, dpr, 0, 0);
+    }
+        window.addEventListener('resize', resizeCanvas);
+        
+        function drawform() {
+            resizeCanvas();
+            const bufferLength = analyser.frequencyBinCount;
+            const data = new Uint8Array(analyser.fftSize);
+            
+            function draw() {
+                const centerY = height/2;
+                const amplitude = height * 0.5;
+
+            analyser.getByteTimeDomainData(data);
+
+            SVcontext.clearRect(0,0,width, height);
+            SVcontext.lineWidth = 1;
+            SVcontext.strokeStyle = 'rgb(255, 165, 0, 0.9)';
+            SVcontext.lineCap = 'round';
+
+
+            SVcontext.beginPath(); 
+            const widthOfLine = width / (bufferLength - 1);
+
+            for (let i = 0; i < bufferLength; i++) {
+                const x = i * widthOfLine;
+                const y = centerY + ((data[i] - 128) / 128) * amplitude;
+            
+            if (x===0) {
+                SVcontext.moveTo(x, y);
+            } else {
+                SVcontext.lineTo(x, y)
+            }}
+            SVcontext.stroke();
+            requestAnimationFrame(draw);
+            }
+           draw();
+        }
+
+    </script>
 </body>
-</html>
+<html>

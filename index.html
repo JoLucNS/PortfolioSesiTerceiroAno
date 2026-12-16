@@ -724,13 +724,13 @@
         }, 1);
        }
        function SettingsClose() {
-        clearTimeout(mouseIsOutSettings);
+        if (Settings.style.opacity === '1') {
         ButtonSoundHandle(ZoomOutSFX);
         Settings.style.opacity = '0'; 
         setTimeout(() => {
             Settings.style.display = 'none';
             setTimeout(() => {Settings_onScreen = false;}, 40);
-        }, 400);
+        }, 400);}
        }
 
        Settings.addEventListener('mouseenter', () => {

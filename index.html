@@ -724,6 +724,7 @@
         }, 1);
        }
        function SettingsClose() {
+        clearTimeout(mouseIsOutSettings);
         ButtonSoundHandle(ZoomOutSFX);
         Settings.style.opacity = '0'; 
         setTimeout(() => {

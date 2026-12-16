@@ -38,7 +38,6 @@
         #SobreMimPopUp {
             line-height: 1.4;
             text-align: center;
-            flex-direction: column;
             place-content: center;
             justify-content: center;
             z-index: 5;
@@ -74,6 +73,7 @@
             to {opacity: 0;}
         }
         #SobreMimPopUp p {
+            text-align: center;
             font-family: Georgia, 'Times New Roman', Times, serif;
             position: relative;
             max-width: 80%;
@@ -82,6 +82,7 @@
             font-size: 18px;
         }
         #SobreMimPopUp h1 {
+            text-align: center;
             position: relative;
             margin: 10px;
             padding: 10px 60px;
@@ -92,6 +93,7 @@
             text-shadow: 2px 0px black, -2px 0px black, 0px 2px black, 0px -2px black;
         }
         #SobreMimPopUp hr {
+            text-align: center;
             border: 2px solid black;
             border-image: linear-gradient(120deg, white,transparent, white, white, transparent, white) 1;
             width: 95%;
@@ -427,7 +429,7 @@
     <div id="SobreMimPopUp">
         <div class="SMBHolder">
         <button class="SMButton" onmouseenter="ButtonSoundHandle(HoverSFX)" data-tooltip="Tela Cheia" 
-        onclick="if(SobreMimPopUp.style.display === 'flex' && SobreMimPopUp.style.width === '95%'){makeSMFullscreen()} else {makeSM_APopUp()}">⛶</button>
+        onclick="if(SobreMimPopUp.style.display === 'block' && SobreMimPopUp.style.width === '95%'){makeSMFullscreen()} else {makeSM_APopUp()}">⛶</button>
         <button class="SMButton" onmouseenter="ButtonSoundHandle(HoverSFX)" data-tooltip="Fechar" onclick="SMclose()">X</button>
     </div>
       <h1>SOBRE MIM</h1>
@@ -678,7 +680,7 @@
         Array.from(SobreMimPopUp.children).forEach((content) => {
             content.style.opacity = '0'
         });
-        SobreMimPopUp.style.display = 'flex';
+        SobreMimPopUp.style.display = 'block';
         SobreMimPopUp.style.animation = 'open 0.7s ease';
         setTimeout(() => {
             Array.from(SobreMimPopUp.children).forEach((content) => {

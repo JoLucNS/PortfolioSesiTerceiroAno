@@ -22,7 +22,7 @@
         ::selection {
             background-color: rgba(255, 166, 0, 0.522);
         }
-        #mainMenu, #screenForUse, #screenForUse::before, #SobreMimPopUp, #mainMenuBG, #SoundVis, #Settings {
+        #mainMenu, #MapHold, #Map, #screenForUse, #screenForUse::before, #SobreMimPopUp, #mainMenuBG, #SoundVis, #Settings {
          background: black;
          color: white;
          position: fixed;
@@ -387,6 +387,36 @@
             from {accent-color: rgb(175, 175, 175);}
             to {accent-color: white;}
         }
+        #MapHold {
+         z-index: 99; 
+         display: none;
+         opacity: 0;
+        }
+        #MapSide1, #MapSide2 {
+            inset: 0;
+            z-index: 100;
+            position: relative;
+            background: rgb(255,0,0,0.34);
+            height: 80%;
+            cursor: pointer;
+            width: 50%;
+            place-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 30px;
+            left: 0;
+            margin: 10px;
+            top: 0;
+            transform: scale(1);
+            place-self: left;
+        }
+        #MapSide2 {
+            place-self: right;
+        }
+        #MapSide1:hover, #MapSide2:hover {
+            height: 90%;
+            background: rgb(122, 0,0,0.8);
+        }
     </style>
 </head>
 <body>
@@ -410,7 +440,7 @@
 
         <div class="mainButtonsBG"
         name="MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS MATÉRIAS"
-        id="AccessBT2"  onmouseenter="ButtonSoundHandle(HoverSFX)" onclick="WIP()"><button data-tooltip="Veja minhas atividades" class="mainMenuButtons">MATÉRIAS</button></div>
+        id="AccessBT2"  onmouseenter="ButtonSoundHandle(HoverSFX)" onclick="MapOpen()"><button data-tooltip="Veja minhas atividades" class="mainMenuButtons">MATÉRIAS</button></div>
 
         <div class="mainButtonsBG"
         name="CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES CONFIGURAÇÕES"
@@ -488,6 +518,12 @@
         <input id="sfxSlider" type="range" value="50" max="100" min="0"><h4 id="sfxValue">50%</h4>
     </div>
 
+    <!-- mapa -->
+     <div id="MapHold">
+     <img src="https://file.garden/aq_0Fg8cibtOL7XF/REZERO/imagem%20temporaria.png" onclick="MapClose()" id="Map">
+     <div id="MapSide1" onmouseenter="ButtonSoundHandle(ZoomInSFX); this.textContent = 'kararagi - humanas, linguagens e senai'" onmouseleave="ButtonSoundHandle(ZoomOutSFX); this.textContent = 'kararagi'" onclick="MapClose()">kararagi</div>
+     <div id="MapSide2" onmouseenter="ButtonSoundHandle(ZoomInSFX); this.textContent = 'lugunica - natureza, matematica e proj d vida'" onmouseleave="ButtonSoundHandle(ZoomOutSFX); this.textContent = 'lugunica'" onclick="MapClose()">lugunica</div></div>
+
     <!--meu preloader super esforçado e nada preguiçoso, se voce abriu o inspect e vinher falar mal eu vou soltar raios dos olhos-->
 <img width="0" src="https://file.garden/aq_0Fg8cibtOL7XF/REZERO/subaruPlaceholder.gif" height="0" preload="auto" muted style="display: none;"></img>
 <img width="0" src="https://file.garden/aq_0Fg8cibtOL7XF/REZERO/RE-PlaceholderRemake3.png" height="0" preload="auto" muted style="display: none;"></img>
@@ -512,6 +548,9 @@
       const musicValue = document.getElementById('musicValue');
       const sfxSlider = document.getElementById('sfxSlider');
       const sfxValue = document.getElementById('sfxValue');
+      const MapHold = document.getElementById('MapHold');
+      const MapSide1 = document.getElementById('MapSide1');
+      const MapSide2 = document.getElementById('MapSide2');
 
       /* algumas variaveis */
       
@@ -658,10 +697,9 @@
             setTimeout(() => {
                 currentPseudo.className = 'mainButtonsBG-PseudoHover';
             }, 70);
-            if (m === 2 || m === 4) {WIP()}}
-            if (m === 4) {setTimeout(() => {Warning.textContent = 'Não';}, 4);}
+            if (m === 4) {setTimeout(() => {WIP(); Warning.textContent = 'Não';}, 4);}
             else {SFUclose();}} else {
-             WIP(); setTimeout(() => {Warning.textContent = 'Seu mouse está no caminho!'}, 4);
+             WIP(); setTimeout(() => {Warning.textContent = 'Seu mouse está no caminho!'}, 4);}
             }
 
         } else if (e.key === 'X' || e.key === 'x' || e.key === 'Backspace') {
@@ -774,6 +812,19 @@
         }, 3000);
         setTimeout(() => {WIP_Running = false;
             Warning.style.display = 'none';}, 4000);}
+       }
+
+       /* mapa e mais */
+       function MapOpen(){
+        MapHold.style.display = 'flex';
+        setTimeout(() => {MapHold.style.opacity = '1'}, 1);
+       }
+       function MapClose(){
+        WIP();
+        if (MapHold.style.opacity !== 0) {
+        MapHold.style.opacity = '0';
+        setTimeout(() => {
+        MapHold.style.display = 'none';}, 400);}
        }
 
        /* handlers de efeitos sonoros, musicas, e os efeitos sonoros aqui */

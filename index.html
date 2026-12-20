@@ -38,13 +38,14 @@
         #SobreMimPopUp {
             line-height: 1.4;
             text-align: center;
+            border-radius: 20px;
             place-content: center;
             justify-content: center;
             z-index: 5;
             height: 95%;
             width: 95%;
-            border: 2px solid transparent;
-            border-image: linear-gradient(45deg, white, white, transparent, white, white) 1;
+            background: radial-gradient(circle, rgb(32, 32, 32), rgb(12, 12, 12),  rgb(0, 0, 0));
+            border: 2px solid #bbbbbb;
             display: none;
             overflow: scroll;
             overflow-x: hidden;
@@ -96,12 +97,12 @@
         }
         #SobreMimPopUp hr {
             text-align: center;
-            border: 2px solid black;
             border-image: linear-gradient(120deg, white,transparent, white, white, transparent, white) 1;
             width: 95%;
             margin: 10px auto;
             padding: 1px 10px;
-            background: black;
+            border: none;
+            background: linear-gradient(90deg,white, transparent, white);
         }
         #mainMenu {
             display: flex;
@@ -239,7 +240,6 @@
             from {transform: skewX(-10deg)  translate(-50%, -50%);}
             to {transform: skewX(-10deg)  translate(0%, -50%);}
         }
-        
         .mainButtonsBG:hover + .mainButtonsBG .mainMenuButtons, .mainButtonsBG:has(+ .mainButtonsBG:hover) .mainMenuButtons{
             transform: skewX(-5deg);
             font-size: 30px;
@@ -259,32 +259,34 @@
             50% {opacity: 1;}
             to {opacity: 0.25;}
         }
-        .usualButton, .SMButton {
+        .usualButton, .SMButton, .usualButtonVAR1 {
             cursor: pointer;
             overflow: visible;
             font-size: 20px;
+            border-radius: 20px;
             position: relative;
-            background: black;
-            border: 2px solid black;
-            border-image: linear-gradient(45deg, white, white, transparent, white, white) 1;
+            border: 2px solid #bbbbbb;
+            background: radial-gradient(circle, rgb(32, 32, 32, 0.4), rgb(32, 32, 32, 0.8),  rgb(0, 0, 0, 0.9));
             padding: 10px 20px;
             outline: 2px solid black;
             color: white;
         }
         .usualButton:hover, .SMButton:hover {
+            opacity: 1;
             box-shadow: 0 0 0 4px black;
             outline: 2px solid orange;
             text-shadow: 2px 0px black, -2px 0px black, 0px 2px black, 0px -2px black;
             background: orange;
-            border-image: linear-gradient(60deg, black, black, transparent, black, black) 1;
+            border: 2px solid black;
+            box-shadow: inset 0px 0px 1.5px 1px black;
         }
         .usualButton:active, .SMButton:active {
-            transition: all 0.1s ease;
+            opacity: 1;
+            transition: none;
             background: rgb(255, 213, 134);
-            outline: 7px solid rgb(255, 213, 134);
+            outline: 2px solid rgb(255, 213, 134);
         }
         .SMBHolder {
-            height: 100px;
             position: sticky;
             gap: 10px;
             display: flex;
@@ -292,12 +294,14 @@
             justify-content: flex-end;
             top: 12px;
             width: 100%;
+            margin-top: 0px;
             margin: 12px;
             margin-right: 30px;
             box-sizing: border-box;
             overflow: visible;
         }
         .SMButton {
+            opacity: 0.5;
             position: relative;
             transform: none;
         }
@@ -309,14 +313,39 @@
             position: absolute;
             font-size: 18px;
             width: max-content;
-            background: black;
-            border: 2px solid white;
-            border-image: linear-gradient(45deg, white, white, transparent, white, white) 1;
+            padding: 2px 4px;
+            border-radius: 10px;
+             border: 2px solid #bbbbbb;
+            background: radial-gradient(circle, rgb(32, 32, 32, 0.4), rgb(32, 32, 32, 0.8),  rgb(0, 0, 0, 0.9));
             height: max-content;
             left: calc(100% - 50px);
             top: 100%;
         }
+        .usualButtonVAR1 {
+            background: linear-gradient(270deg, transparent, black), rgb(32,32,32);
+            box-shadow: inset 0px 0px 10px 5px black;
+            border: #bbbbbb 2px solid;
+            width: 100%;
+            text-shadow: 0px 0px 4px black, 0px 0px 3px black, 0px 0px 2px black, 0px 0px 2px black;
+            text-align: left;
+            font-size: 36px;
+            margin-top: 10px;
+            padding: 20px;
+            border-radius: 10px;
+            animation: 5s infinite linear roll;
+        }
+        .usualButtonVAR1:hover {
+            padding: 40px;
+            background: orange;
+            border: 2px solid orange;
+        }
+        .usualButtonVAR1:active {
+            transition: none;
+            border: 2px solid rgb(255, 213, 134);
+            background: rgb(255, 213, 134);
+        }
         #Warning {
+            background: radial-gradient(circle, rgb(32, 32, 32), rgb(32,32,32),  rgb(0, 0, 0));
             pointer-events: none;
             top: 10%;
             transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55), opacity 1s linear, color 0.3s ease, border-image 0.3s ease;
@@ -354,37 +383,58 @@
             overflow: visible;
             top: 90%;
             transform: translate(-50%, -50%);
-
         }
-        #Settings {
+        #Settings, .Section {
+            overflow: visible;
+            overflow-x: hidden;
+            scrollbar-width: thin;
+            scrollbar-color: rgb(255,255,255, 0.4) transparent;
             display: none;
             flex-direction: column;
-            place-content: center;
+            place-content: first baseline;
             justify-content: center;
             z-index: 100;
             width: 80%;
             height: 70%;
             opacity: 0;
-            background: black;
-            border: 2px solid transparent;
-            border-image: linear-gradient(45deg, white, white, transparent, white, white) 1;
+            padding: 20px 20px;
+            border-radius: 20px;
+            outline: 2px solid black;
+            background: radial-gradient(circle, rgb(32, 32, 32, 0.4), rgb(32, 32, 32, 0.8),  rgb(0, 0, 0, 0.9));
+            border: 2px solid #bbbbbb;
+        }
+        .Section {
+            background: radial-gradient(circle, rgb(32, 32, 32), rgb(32,32,32),  rgb(0, 0, 0));
+            margin: 10px;
+            overflow: visible;
+            position: relative;
+            z-index: inherit;
+            opacity: inherit;
+            display: inherit;
+        }
+        #Settings {
+            backdrop-filter: blur(2px) grayscale(0.5);
+            mix-blend-mode: screen;
         }
         #Settings hr {
-            height: 4px;
+            height: 2px;
             border: none;
             width: 95%;
-            background: linear-gradient(90deg, white, transparent, transparent, white);
+            background: linear-gradient(90deg,white, transparent, white);
         }
         #Settings input{
-         cursor: grab;
-         accent-color: white;
+            display: inherit;
+            position: relative;
+            margin: 0 auto;
+            cursor: grab;
+            accent-color: white;
         }
         #Settings input:active {
             cursor: grabbing;
             animation: 0.3s infinite alternate ease fadingInput;
         }
         @keyframes fadingInput {
-            from {accent-color: rgb(175, 175, 175);}
+            from {accent-color: orange;}
             to {accent-color: white;}
         }
         #MapHold {
@@ -397,25 +447,28 @@
             z-index: 100;
             position: relative;
             background: rgb(255,0,0,0.34);
-            height: 80%;
+            height: 100%;
             cursor: pointer;
             width: 50%;
-            place-items: center;
-            justify-content: center;
+            flex-direction: column;
             text-align: center;
+            place-content: center;
+            justify-content: center;
             font-size: 30px;
             left: 0;
-            margin: 10px;
             top: 0;
             transform: scale(1);
             place-self: left;
         }
         #MapSide2 {
+            margin-left: 6px;
             place-self: right;
         }
         #MapSide1:hover, #MapSide2:hover {
-            height: 90%;
-            background: rgb(122, 0,0,0.8);
+            background: rgb(200, 0,0,0.5);
+        }
+        #MapSide1:active, #MapSide2:active {
+            border: 2px solid white;
         }
     </style>
 </head>
@@ -502,11 +555,23 @@
     <!-- configurações -->
 
     <div id="Settings">
-        <button id="exitSettings" class="usualButton" style="position: fixed; top: 10px; right: 10px;" onmouseenter="ButtonSoundHandle(HoverSFX)" onclick="SettingsClose()">X</button>
+        <div id="eSHolder" class="SMBHolder">
+        <button id="exitSettings" class="SMButton" onmouseenter="ButtonSoundHandle(HoverSFX)" onclick="SettingsClose()">X</button></div>
 
-        <p>essa aba é a mais provavel a sofrer fortes alterações</p>
+        <div id="SelectorSettings" style="width: 100%;">
         <br>
+        <button class="usualButtonVAR1" onclick="VolumeSettingsOpen()" onmouseenter="ButtonSoundHandle(HoverSFX)">Volumes</button>
+        <br>
+        <button class="usualButtonVAR1" onclick="KeysSettingsOpen()" onmouseenter="ButtonSoundHandle(HoverSFX)">Teclas</button>
+        <br>
+        <button class="usualButtonVAR1" onclick="ScreenSettingsOpen()" onmouseenter="ButtonSoundHandle(HoverSFX)">Tela</button>
+        <br>
+        </div>
 
+        <div id="VolumeSettings" style="display: none; width: 100%;">
+            <br>
+            <button class="usualButton" style="display: inherit;" onclick="returnToSelector()" onmouseenter="ButtonSoundHandle(HoverSFX)">Voltar</button>
+            <br>
         <h1>VOLUME</h1>
         <hr>
         <br>
@@ -515,14 +580,37 @@
 
         <br>
         <h2>EFEITOS SONOROS</h2>
-        <input id="sfxSlider" type="range" value="50" max="100" min="0"><h4 id="sfxValue">50%</h4>
+        <input id="sfxSlider" type="range" value="50" max="100" min="0"><h4 id="sfxValue">50%</h4></div>
+
+        <div id="KeysSettings" style="display: none; width: 100%;">
+            <br>
+            <button class="usualButton" style="display: inherit;" onclick="returnToSelector()" onmouseenter="ButtonSoundHandle(HoverSFX)">Voltar</button>
+            <br>
+        <h2>TECLAS</h2>
+        <br>
+        <section class="Section">
+            <br>
+            <p>quando eu adicionar mais teclas elas vão estar aqui, pra saber quais sao e o que fazem</p>
+            <br>
+        </section></div>
+        <div id="ScreenSettings" style="display: none; width: 100%;">
+            <br>
+            <button class="usualButton" style="display: inherit;" onclick="returnToSelector()" onmouseenter="ButtonSoundHandle(HoverSFX)">Voltar</button>
+            <br>
+        <h1>TELA</h1>
+        <hr>
+        <br>
+        <h2>ZOOM</h2>
+        <input id="zoomSlider" type="range" value="100" max="300" min="0"><h4 id="zoomValue">100%</h4>
+        <p>isso pode lagar</p>
+        <br></div>
     </div>
 
     <!-- mapa -->
      <div id="MapHold">
      <img src="https://file.garden/aq_0Fg8cibtOL7XF/REZERO/imagem%20temporaria.png" onclick="MapClose()" id="Map">
-     <div id="MapSide1" onmouseenter="ButtonSoundHandle(ZoomInSFX); this.textContent = 'kararagi - humanas, linguagens e senai'" onmouseleave="ButtonSoundHandle(ZoomOutSFX); this.textContent = 'kararagi'" onclick="MapClose()">kararagi</div>
-     <div id="MapSide2" onmouseenter="ButtonSoundHandle(ZoomInSFX); this.textContent = 'lugunica - natureza, matematica e proj d vida'" onmouseleave="ButtonSoundHandle(ZoomOutSFX); this.textContent = 'lugunica'" onclick="MapClose()">lugunica</div></div>
+     <div id="MapSide1" onmouseenter="ButtonSoundHandle(HoverSFX); this.textContent = 'kararagi - humanas, linguagens e senai'" onmouseleave="this.textContent = 'kararagi'" onclick="MapClose()">kararagi</div>
+     <div id="MapSide2" onmouseenter="ButtonSoundHandle(HoverSFX); this.textContent = 'lugunica - natureza, matematica e proj d vida'" onmouseleave="this.textContent = 'lugunica'" onclick="MapClose()">lugunica</div></div>
 
     <!--meu preloader super esforçado e nada preguiçoso, se voce abriu o inspect e vinher falar mal eu vou soltar raios dos olhos-->
 <img width="0" src="https://file.garden/aq_0Fg8cibtOL7XF/REZERO/subaruPlaceholder.gif" height="0" preload="auto" muted style="display: none;"></img>
@@ -544,10 +632,16 @@
       const showCurrent = document.getElementById('showCurrent');
       const SoundVis = document.getElementById('SoundVis');
       const Settings = document.getElementById('Settings');
+      const SelectorSettings = document.getElementById('SelectorSettings');
+      const VolumeSettings = document.getElementById('VolumeSettings');
+      const KeysSettings = document.getElementById('KeysSettings');
+      const ScreenSettings = document.getElementById('ScreenSettings');
       const musicSlider = document.getElementById('musicSlider');
       const musicValue = document.getElementById('musicValue');
       const sfxSlider = document.getElementById('sfxSlider');
       const sfxValue = document.getElementById('sfxValue');
+      const zoomSlider = document.getElementById('zoomSlider');
+      const zoomValue = document.getElementById('zoomValue');
       const MapHold = document.getElementById('MapHold');
       const MapSide1 = document.getElementById('MapSide1');
       const MapSide2 = document.getElementById('MapSide2');
@@ -555,16 +649,17 @@
       /* algumas variaveis */
       
       /* nome longo kkkkkk mas plmns ta na cara oq faz */
-      let mouseOnMainMenuButtons = false
+      let mouseOnMainMenuButtons = false;
       let portActivated = false;
       let SM_onScreen = false;
       let Settings_onScreen = false;
-      
+      let Map_onScreen = false;
+
       function SFUclose() {
         portActivated = true;
         screenForUse.style.opacity = '0';
         setTimeout(() => {screenForUse.style.display = 'none';}, 400);
-         audioContext.resume().then(() => StayAlive.play()).then(() => drawform()).catch(error => {WIP(); Warning.textContent = `Algo deu errado: ${error}`});
+         audioContext.resume().then(() => StayAlive.play()).then(() => drawform()).catch(error => {WIP(); setTimeout(() => {Warning.textContent = `Algo deu errado: ${error}`}, 4)});
       }
       let m = 0;
       
@@ -717,24 +812,14 @@
         ButtonSoundHandle(SelectSFX);
         SobreMimPopUp.style.width = '95%';
         SobreMimPopUp.style.height = '95%';
-        Array.from(SobreMimPopUp.children).forEach((content) => {
-            content.style.opacity = '0'
-        });
         SobreMimPopUp.style.display = 'block';
         SobreMimPopUp.style.animation = 'open 0.7s ease';
-        setTimeout(() => {
-            Array.from(SobreMimPopUp.children).forEach((content) => {
-            content.style.opacity = '1'
-        });
-        }, 800);
        }
        function SMclose() {
         ButtonSoundHandle(CloseSFX);
+        SobreMimPopUp.style.borderRadius = '20px';
         SobreMimPopUp.style.width = '0%';
         SobreMimPopUp.style.height = '0%';
-        Array.from(SobreMimPopUp.children).forEach ((content) => {
-            content.style.opacity = '0'
-        });
         SobreMimPopUp.style.animation = 'close 0.7s ease';
         setTimeout(() => {
             SobreMimPopUp.style.display = 'none';
@@ -744,11 +829,13 @@
        }
        function makeSMFullscreen() {
         ButtonSoundHandle(ZoomInSFX);
+        SobreMimPopUp.style.borderRadius = '0px';
         SobreMimPopUp.style.width = '100%';
         SobreMimPopUp.style.height = '100%';
        }
        function makeSM_APopUp() {
         ButtonSoundHandle(ZoomOutSFX);
+        SobreMimPopUp.style.borderRadius = '20px';
         SobreMimPopUp.style.width = '95%';
         SobreMimPopUp.style.height = '95%';
        }
@@ -761,7 +848,7 @@
         Settings_onScreen = true;
         clearTimeout(mouseIsOutSettings);
         ButtonSoundHandle(SelectSFX);
-        Settings.style.display = 'flex';
+        Settings.style.display = 'block';
         setTimeout(() => {
             Settings.style.opacity = '1';
         }, 1);
@@ -784,12 +871,70 @@
         mouseIsOutSettings = setTimeout(SettingsClose, 1000);
        });
 
+       function returnToSelector() {
+         ButtonSoundHandle(ZoomOutSFX);
+        if (VolumeSettings.style.opacity !== '0') {
+         VolumeSettings.style.opacity = '0';
+         setTimeout(() => {VolumeSettings.style.display = 'none';}, 400);}
+         if (KeysSettings.style.opacity !== '0') {
+         KeysSettings.style.opacity = '0';
+         setTimeout(() => {KeysSettings.style.display = 'none';}, 400);}
+         if (ScreenSettings.style.opacity !== '0') {
+         ScreenSettings.style.opacity = '0';
+         setTimeout(() => {ScreenSettings.style.display = 'none';}, 400);}
+
+         setTimeout(() => {
+            SelectorSettings.style.display = 'block';
+            setTimeout(() => {SelectorSettings.style.opacity = '1';}, 50);}, 410);
+        }
+
+       function VolumeSettingsOpen(){
+         ButtonSoundHandle(SelectSFX);
+        VolumeSettings.style.opacity = '0';
+        SelectorSettings.style.opacity = '0';
+        setTimeout(() => {SelectorSettings.style.display = 'none';
+            setTimeout(() => {
+                VolumeSettings.style.display = 'block';
+                setTimeout(() => {VolumeSettings.style.opacity = '1';} , 50);
+            }, 10);
+        }, 400);
+       }
+       function KeysSettingsOpen(){
+         ButtonSoundHandle(SelectSFX);
+        KeysSettings.style.opacity = '0';
+        SelectorSettings.style.opacity = '0';
+        setTimeout(() => {SelectorSettings.style.display = 'none';
+            setTimeout(() => {
+                KeysSettings.style.display = 'block';
+                setTimeout(() => {KeysSettings.style.opacity = '1';} , 50);
+            }, 10);
+        }, 400);
+       }
+       function ScreenSettingsOpen() {
+        ButtonSoundHandle(SelectSFX);
+        ScreenSettings.style.opacity = '0';
+        SelectorSettings.style.opacity = '0';
+        setTimeout(() => {SelectorSettings.style.display = 'none';
+            setTimeout(() => {
+                ScreenSettings.style.display = 'block';
+                setTimeout(() => {ScreenSettings.style.opacity = '1';} , 50);
+            }, 10);
+        }, 400);
+       }
+
+       zoomSlider.addEventListener('input', () => {
+            document.body.style.zoom = parseFloat(zoomSlider.value / 100)
+
+            zoomValue.textContent = zoomSlider.value + '%';
+        })
+
        /* função temporaria pra alguns botões quando algo nao estiver pronto ainda */
 
        let WIP_Running = false;
        const WIP_insidetext = Warning.textContent;
 
        function WIP() {
+        let wait = 4000;
         if (WIP_Running) {
             Warning.style.borderImage = 'linear-gradient(45deg, orange, orange, transparent, orange, orange) 1';
             Warning.style.color = 'orange';
@@ -803,28 +948,32 @@
         ButtonSoundHandle(WarningSFX)
         Warning.style.display = 'block';
         setTimeout(() => {
-            Warning.style.opacity = 1;
+            Warning.textContent.length >=30? wait=10000 : wait=4000;
+            Warning.style.opacity = '1';
             Warning.style.transform = 'translate(-50%, -50%)';
-        }, 200);
-        setTimeout(() => {
-            Warning.style.opacity = 0;
+            setTimeout(() => {
+            Warning.style.opacity = '0';
             Warning.style.transform = 'translate(-50%, -50%) translateY(-1000px)';
-        }, 3000);
+        }, wait - 1000);
         setTimeout(() => {WIP_Running = false;
-            Warning.style.display = 'none';}, 4000);}
+            Warning.style.display = 'none';}, wait);
+        }, 200);
+        }
        }
 
        /* mapa e mais */
        function MapOpen(){
+        Map_onScreen = true;
         MapHold.style.display = 'flex';
         setTimeout(() => {MapHold.style.opacity = '1'}, 1);
        }
        function MapClose(){
         WIP();
-        if (MapHold.style.opacity !== 0) {
+        if (MapHold.style.opacity !== '0') {
         MapHold.style.opacity = '0';
         setTimeout(() => {
-        MapHold.style.display = 'none';}, 400);}
+        MapHold.style.display = 'none';
+        Map_onScreen = false;}, 400);}
        }
 
        /* handlers de efeitos sonoros, musicas, e os efeitos sonoros aqui */

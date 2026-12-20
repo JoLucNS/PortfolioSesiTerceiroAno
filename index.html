@@ -36,6 +36,8 @@
          z-index: 2;
         }
         #SobreMimPopUp {
+            backdrop-filter: blur(5px) grayscale(0.75);
+            mix-blend-mode: screen;
             line-height: 1.4;
             text-align: center;
             border-radius: 20px;
@@ -321,7 +323,7 @@
             left: calc(100% - 50px);
             top: 100%;
         }
-        .usualButtonVAR1 {
+        .usualButtonVAR1, #Settings h1, #SelectorSettings, #StyleSettings, #KeysSettings, #VolumeSettings {
             background: linear-gradient(270deg, transparent, black), rgb(32,32,32);
             box-shadow: inset 0px 0px 10px 5px black;
             border: #bbbbbb 2px solid;
@@ -332,7 +334,10 @@
             margin-top: 10px;
             padding: 20px;
             border-radius: 10px;
-            animation: 5s infinite linear roll;
+        }
+        #SelectorSettings, #StyleSettings, #KeysSettings, #VolumeSettings {
+            width: 80%;
+            font-size: 1rem;
         }
         .usualButtonVAR1:hover {
             padding: 40px;
@@ -343,6 +348,10 @@
             transition: none;
             border: 2px solid rgb(255, 213, 134);
             background: rgb(255, 213, 134);
+        }
+        #Settings h1 {
+            width: 70%;
+            text-align: center;
         }
         #Warning {
             background: radial-gradient(circle, rgb(32, 32, 32), rgb(32,32,32),  rgb(0, 0, 0));
@@ -384,7 +393,7 @@
             top: 90%;
             transform: translate(-50%, -50%);
         }
-        #Settings, .Section {
+        #Settings, .Section, #transparentToggle {
             overflow: visible;
             overflow-x: hidden;
             scrollbar-width: thin;
@@ -400,11 +409,13 @@
             padding: 20px 20px;
             border-radius: 20px;
             outline: 2px solid black;
-            background: radial-gradient(circle, rgb(32, 32, 32, 0.4), rgb(32, 32, 32, 0.8),  rgb(0, 0, 0, 0.9));
+            background: radial-gradient(circle, rgb(32, 32, 32, 0.7), rgb(32, 32, 32, 0.8),  rgb(0, 0, 0, 0.9));
             border: 2px solid #bbbbbb;
         }
-        .Section {
-            background: radial-gradient(circle, rgb(32, 32, 32), rgb(32,32,32),  rgb(0, 0, 0));
+        .Section, #transparentToggle {
+            background: linear-gradient(270deg, transparent, black), rgb(32,32,32);
+            box-shadow: inset 0px 0px 10px 5px black;
+            text-shadow: 0px 0px 4px black, 0px 0px 3px black, 0px 0px 2px black, 0px 0px 2px black;
             margin: 10px;
             overflow: visible;
             position: relative;
@@ -412,8 +423,37 @@
             opacity: inherit;
             display: inherit;
         }
+        #transparentToggle {
+            cursor: pointer;
+            appearance: none;
+            margin: 0px 0px;
+            border-radius: 80px;
+            width: 80px;
+            height: 23px;
+        }
+        #transparentToggle::before {
+            content: '';
+            transition: all 0.2s ease;
+            position: absolute;
+            height: 25px;
+            width: 25px;
+            top: 50%;
+            transform: translate(0, -50%);
+            left: 6px;
+            border-radius: 25px;
+            background: white;
+        }
+        #transparentToggle:checked::before {
+            left: 42px;
+            box-shadow: 0px 0px 0px 1.5px black;
+        }
+        #transparentToggle:checked {
+            box-shadow: inset 0px 0px 4px 3px black;
+            background: orange;
+            border: 2px orange solid;
+        }
         #Settings {
-            backdrop-filter: blur(5px) grayscale(0.5);
+            backdrop-filter: blur(5px) grayscale(0.75);
             mix-blend-mode: screen;
         }
         #Settings hr {
@@ -422,14 +462,14 @@
             width: 95%;
             background: linear-gradient(90deg,white, transparent, white);
         }
-        #Settings input{
+        #Settings input[type=range]{
             display: inherit;
             position: relative;
             margin: 0 auto;
             cursor: grab;
             accent-color: white;
         }
-        #Settings input:active {
+        #Settings input[type=range]:active {
             cursor: grabbing;
             animation: 0.3s infinite alternate ease fadingInput;
         }
@@ -558,22 +598,21 @@
         <div id="eSHolder" class="SMBHolder">
         <button id="exitSettings" class="SMButton" onmouseenter="ButtonSoundHandle(HoverSFX)" onclick="SettingsClose()">X</button></div>
 
-        <div id="SelectorSettings" style="width: 100%;">
+        <div id="SelectorSettings">
         <br>
         <button class="usualButtonVAR1" onclick="VolumeSettingsOpen()" onmouseenter="ButtonSoundHandle(HoverSFX)">Volumes</button>
         <br>
         <button class="usualButtonVAR1" onclick="KeysSettingsOpen()" onmouseenter="ButtonSoundHandle(HoverSFX)">Teclas</button>
         <br>
-        <button class="usualButtonVAR1" onclick="ScreenSettingsOpen()" onmouseenter="ButtonSoundHandle(HoverSFX)">Tela</button>
+        <button class="usualButtonVAR1" onclick="StyleSettingsOpen()" onmouseenter="ButtonSoundHandle(HoverSFX)">Estilos</button>
         <br>
         </div>
 
-        <div id="VolumeSettings" style="display: none; width: 100%;">
+        <div id="VolumeSettings" style="display: none;">
             <br>
             <button class="usualButton" style="display: inherit;" onclick="returnToSelector()" onmouseenter="ButtonSoundHandle(HoverSFX)">Voltar</button>
             <br>
         <h1>VOLUME</h1>
-        <hr>
         <br>
         <h2>MUSICAS</h2>
         <input id="musicSlider" type="range" value="20" max="100" min="0"><h4 id="musicValue">20%</h4>
@@ -582,27 +621,25 @@
         <h2>EFEITOS SONOROS</h2>
         <input id="sfxSlider" type="range" value="50" max="100" min="0"><h4 id="sfxValue">50%</h4></div>
 
-        <div id="KeysSettings" style="display: none; width: 100%;">
+        <div id="KeysSettings" style="display: none;">
             <br>
             <button class="usualButton" style="display: inherit;" onclick="returnToSelector()" onmouseenter="ButtonSoundHandle(HoverSFX)">Voltar</button>
             <br>
-        <h2>TECLAS</h2>
+        <h1>TECLAS</h1>
         <br>
         <section class="Section">
             <br>
             <p>quando eu adicionar mais teclas elas vão estar aqui, pra saber quais sao e o que fazem</p>
             <br>
         </section></div>
-        <div id="ScreenSettings" style="display: none; width: 100%;">
+        <div id="StyleSettings" style="display: none;">
             <br>
             <button class="usualButton" style="display: inherit;" onclick="returnToSelector()" onmouseenter="ButtonSoundHandle(HoverSFX)">Voltar</button>
             <br>
-        <h1>TELA</h1>
-        <hr>
+        <h1>ESTILOS</h1>
         <br>
-        <h2>ZOOM</h2>
-        <input id="zoomSlider" type="range" value="100" max="300" min="0"><h4 id="zoomValue">100%</h4>
-        <p>isso pode lagar</p>
+        <h2>Opaco</h2>
+        <input id="transparentToggle" onclick="transparentToggleCall()" type="checkbox">
         <br></div>
     </div>
 
@@ -635,13 +672,12 @@
       const SelectorSettings = document.getElementById('SelectorSettings');
       const VolumeSettings = document.getElementById('VolumeSettings');
       const KeysSettings = document.getElementById('KeysSettings');
-      const ScreenSettings = document.getElementById('ScreenSettings');
+      const StyleSettings = document.getElementById('StyleSettings');
       const musicSlider = document.getElementById('musicSlider');
       const musicValue = document.getElementById('musicValue');
       const sfxSlider = document.getElementById('sfxSlider');
       const sfxValue = document.getElementById('sfxValue');
-      const zoomSlider = document.getElementById('zoomSlider');
-      const zoomValue = document.getElementById('zoomValue');
+      const transparentToggle = document.getElementById('transparentToggle');
       const MapHold = document.getElementById('MapHold');
       const MapSide1 = document.getElementById('MapSide1');
       const MapSide2 = document.getElementById('MapSide2');
@@ -856,6 +892,7 @@
        function SettingsClose() {
         if (Settings.style.opacity === '1') {
         ButtonSoundHandle(ZoomOutSFX);
+        returnToSelector();
         Settings.style.opacity = '0'; 
         setTimeout(() => {
             Settings.style.display = 'none';
@@ -879,9 +916,9 @@
          if (KeysSettings.style.opacity !== '0') {
          KeysSettings.style.opacity = '0';
          setTimeout(() => {KeysSettings.style.display = 'none';}, 400);}
-         if (ScreenSettings.style.opacity !== '0') {
-         ScreenSettings.style.opacity = '0';
-         setTimeout(() => {ScreenSettings.style.display = 'none';}, 400);}
+         if (StyleSettings.style.opacity !== '0') {
+         StyleSettings.style.opacity = '0';
+         setTimeout(() => {StyleSettings.style.display = 'none';}, 400);}
 
          setTimeout(() => {
             SelectorSettings.style.display = 'block';
@@ -910,23 +947,33 @@
             }, 10);
         }, 400);
        }
-       function ScreenSettingsOpen() {
+       function StyleSettingsOpen() {
         ButtonSoundHandle(SelectSFX);
-        ScreenSettings.style.opacity = '0';
+        StyleSettings.style.opacity = '0';
         SelectorSettings.style.opacity = '0';
         setTimeout(() => {SelectorSettings.style.display = 'none';
             setTimeout(() => {
-                ScreenSettings.style.display = 'block';
-                setTimeout(() => {ScreenSettings.style.opacity = '1';} , 50);
+                StyleSettings.style.display = 'block';
+                setTimeout(() => {StyleSettings.style.opacity = '1';} , 50);
             }, 10);
         }, 400);
        }
 
-       zoomSlider.addEventListener('input', () => {
-            document.body.style.zoom = parseFloat(zoomSlider.value / 100)
-
-            zoomValue.textContent = zoomSlider.value + '%';
-        })
+       function transparentToggleCall() {
+        if (transparentToggle.checked) {
+            ButtonSoundHandle(ZoomInSFX);
+            Settings.style.backdropFilter = 'none';
+            Settings.style.mixBlendMode = 'normal';
+            SobreMimPopUp.style.backdropFilter = 'none';
+            SobreMimPopUp.style.mixBlendMode = 'normal';
+        } else {
+            ButtonSoundHandle(ZoomOutSFX);
+            Settings.style.backdropFilter = 'blur(5px) grayscale(0.75)';
+            Settings.style.mixBlendMode = 'screen';
+            SobreMimPopUp.style.backdropFilter = 'blur(5px) grayscale(0.75)';
+            SobreMimPopUp.style.mixBlendMode = 'screen';
+        }
+       }
 
        /* função temporaria pra alguns botões quando algo nao estiver pronto ainda */
 

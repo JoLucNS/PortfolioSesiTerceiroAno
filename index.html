@@ -75,7 +75,7 @@
             90% {opacity: 1;}
             to {opacity: 0;}
         }
-        #SobreMimPopUp p {
+        #SobreMimPopUp p, #Settings p {
             text-align: center;
             align-self: center;
             justify-content: center;
@@ -372,7 +372,7 @@
             left: calc(100% - 90px);
             top: calc(100% + 30px);
         }
-        .keyboard1 {
+        .keyboard1, .keyboard2 {
             display: inline-flex!important;
             font-family: 'Courier New', Courier, monospace;
             background: linear-gradient(0deg,rgb(85, 90, 105), rgb(56, 54, 92));
@@ -385,6 +385,9 @@
             margin: 10px;
             border-radius: 10px;
             transform: rotateX(30deg);
+        }
+        .keyboard2 {
+            display: inherit!important;
         }
         #SoundVis {
             z-index: 3;
@@ -630,7 +633,8 @@
         <br>
         <section class="Section">
             <br>
-            <p>quando eu adicionar mais teclas elas vão estar aqui, pra saber quais sao e o que fazem</p>
+            <h2 class="keyboard2">C</h2>
+            <p>Abre configurações</p>
             <br>
         </section></div>
         <div id="StyleSettings" style="display: none;">
@@ -800,6 +804,7 @@
             //essa parte é a das configurações
         
             else if (Settings_onScreen && SelectorSettings.style.opacity === '1') {
+                ButtonSoundHandle(HoverSFX);
              BTofSelector++;
              SelectorBT1.className = 'usualButtonVAR1';
              SelectorBT2.className = 'usualButtonVAR1';
@@ -851,6 +856,7 @@
             //essa parte é a das configurações
         
             else if (Settings_onScreen && SelectorSettings.style.opacity === '1') {
+                ButtonSoundHandle(HoverSFX);
              BTofSelector--;
              SelectorBT1.className = 'usualButtonVAR1';
              SelectorBT2.className = 'usualButtonVAR1';
@@ -908,6 +914,9 @@
                 } else {SettingsClose();}
             }
             else if (SobreMimPopUp.style.width !== '0%') {e.preventDefault(); SMclose();}
+        
+        } else if (e.key === 'C' || e.key === 'c') {
+            Settings_onScreen? SettingsClose() : SettingsOpen();
         }
       });
 

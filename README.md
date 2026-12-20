@@ -61,4 +61,5 @@ Eu:
  - abas das configurações agora podem ser navegadas com teclado, assim como no menu;
  - refatoração de codigo relacionado ao teclado;
  - nova tecla C (abre configurações);
- - se estiver no celular, seus menus são automaticamente alterados para opaco (transparente não funciona mt bem em alguns celulares).
+ - se estiver no celular, seus menus são automaticamente alterados para opaco (transparente não funciona mt bem em alguns celulares);
+ - os efeitos dos menus transparentes agora deixam as cores dos elementos atras deles mais escuras e cinzas.

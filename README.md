@@ -36,3 +36,15 @@ Bem, isso é tudo por hoje.
 Eu refiz uma coisa que tava querendo colocar: um visualizador de música. Eu aprendi como fazer ontem, e fiquei sem vontade de colocar pois o estilo não combinava. Não sei se vou manter, mas tá ai! \
 \
 Também fiz a aba de configurações, mas por ora é so o corpo mesmo. Não tem o que mexer dentro.
+
+# Dia 19/12/2026
+Após uns bons dias, eu trouxe algumas refatorações! \
+Nesses dias, eu:
+ - adicionei a aba de matérias (não tem como ir pra nenhuma por ora);
+ - deixei os menus mais bonitos;
+ - novos efeitos sonoros;
+ - configurações agora tem o que ajustar;
+ - corrigi umas coisas duvidosas dentro do script de ativação do Sobre Mim crashava muito no VS code (pode ter crashado aqui tbm);
+ - correção de bugs e problemas.
+\
+Por ora é isso, gostei de refazer alguns menus.

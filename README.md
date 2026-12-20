@@ -48,3 +48,11 @@ Nesses dias, eu:
  - correção de bugs e problemas.
 \
 Por ora é isso, gostei de refazer alguns menus.
+
+# Dia 20/12/2026 
+Pequeno update. \
+Eu:
+ - troquei a configuração de Zoom por um toggle entre menus transparentes ou opacos;
+ - renomeei a aba de Tela para Estilos (vai ter mais coisa nela);
+ - Sobre Mim agora é transparente (pode desabilitar nas configurações);
+ - deixei o menu de configurações um pouco mais bonito.

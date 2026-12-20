@@ -261,7 +261,7 @@
             50% {opacity: 1;}
             to {opacity: 0.25;}
         }
-        .usualButton, .SMButton, .usualButtonVAR1 {
+        .usualButton, .SMButton, .usualButtonVAR1, .usualButtonVAR1-PseudoActive, .usualButtonVAR1-PseudoHover {
             cursor: pointer;
             overflow: visible;
             font-size: 20px;
@@ -323,7 +323,7 @@
             left: calc(100% - 50px);
             top: 100%;
         }
-        .usualButtonVAR1, #Settings h1, #SelectorSettings, #StyleSettings, #KeysSettings, #VolumeSettings {
+        .usualButtonVAR1, .usualButtonVAR1-PseudoActive, .usualButtonVAR1-PseudoHover, #Settings h1, #SelectorSettings, #StyleSettings, #KeysSettings, #VolumeSettings {
             background: linear-gradient(270deg, transparent, black), rgb(32,32,32);
             box-shadow: inset 0px 0px 10px 5px black;
             border: #bbbbbb 2px solid;
@@ -339,13 +339,14 @@
             width: 80%;
             font-size: 1rem;
         }
-        .usualButtonVAR1:hover {
+        .usualButtonVAR1:hover, .usualButtonVAR1-PseudoHover {
             padding: 40px;
             background: orange;
             border: 2px solid orange;
         }
-        .usualButtonVAR1:active {
+        .usualButtonVAR1:active, .usualButtonVAR1-PseudoActive {
             transition: none;
+            padding: 40px;
             border: 2px solid rgb(255, 213, 134);
             background: rgb(255, 213, 134);
         }
@@ -600,11 +601,11 @@
 
         <div id="SelectorSettings">
         <br>
-        <button class="usualButtonVAR1" onclick="VolumeSettingsOpen()" onmouseenter="ButtonSoundHandle(HoverSFX)">Volumes</button>
+        <button class="usualButtonVAR1" id="SelectorBT1" onclick="VolumeSettingsOpen()" onmouseenter="ButtonSoundHandle(HoverSFX)">Volumes</button>
         <br>
-        <button class="usualButtonVAR1" onclick="KeysSettingsOpen()" onmouseenter="ButtonSoundHandle(HoverSFX)">Teclas</button>
+        <button class="usualButtonVAR1" id="SelectorBT2" onclick="KeysSettingsOpen()" onmouseenter="ButtonSoundHandle(HoverSFX)">Teclas</button>
         <br>
-        <button class="usualButtonVAR1" onclick="StyleSettingsOpen()" onmouseenter="ButtonSoundHandle(HoverSFX)">Estilos</button>
+        <button class="usualButtonVAR1" id="SelectorBT3" onclick="StyleSettingsOpen()" onmouseenter="ButtonSoundHandle(HoverSFX)">Estilos</button>
         <br>
         </div>
 
@@ -656,11 +657,11 @@
 
     <script>
         /* elementos */
+      // -- primeira tela // 
       const Warning = document.getElementById('Warning');
       const screenForUse = document.getElementById('screenForUse');
       const mainMenu = document.getElementById('mainMenu');
       const mainMenuBG = document.getElementById('mainMenuBG');
-      const SobreMimPopUp = document.getElementById('SobreMimPopUp');
       const AccessBT1 = document.getElementById('AccessBT1');
       const AccessBT2 = document.getElementById('AccessBT2');
       const AccessBT3 = document.getElementById('AccessBT3');
@@ -668,8 +669,17 @@
       const mainButtonsBG = document.getElementsByClassName('mainButtonsBG');
       const showCurrent = document.getElementById('showCurrent');
       const SoundVis = document.getElementById('SoundVis');
+
+      // -- sobre mim tela // 
+      const SobreMimPopUp = document.getElementById('SobreMimPopUp');
+      
+      // -- configurações tela // 
       const Settings = document.getElementById('Settings');
       const SelectorSettings = document.getElementById('SelectorSettings');
+      const SelectorBT1 = document.getElementById('SelectorBT1');
+      const SelectorBT2 = document.getElementById('SelectorBT2');
+      const SelectorBT3 = document.getElementById('SelectorBT3');
+      const VAR1Selection = document.getElementsByClassName('usualButtonVAR1');
       const VolumeSettings = document.getElementById('VolumeSettings');
       const KeysSettings = document.getElementById('KeysSettings');
       const StyleSettings = document.getElementById('StyleSettings');
@@ -678,11 +688,15 @@
       const sfxSlider = document.getElementById('sfxSlider');
       const sfxValue = document.getElementById('sfxValue');
       const transparentToggle = document.getElementById('transparentToggle');
+
+      // -- mapa tela // 
       const MapHold = document.getElementById('MapHold');
       const MapSide1 = document.getElementById('MapSide1');
       const MapSide2 = document.getElementById('MapSide2');
 
       /* algumas variaveis */
+      const isMobile = matchMedia('(pointer: coarse)').matches;
+      setTimeout(() => {if (isMobile) {transparentToggle.click();}}, 1);
       
       /* nome longo kkkkkk mas plmns ta na cara oq faz */
       let mouseOnMainMenuButtons = false;
@@ -697,12 +711,14 @@
         setTimeout(() => {screenForUse.style.display = 'none';}, 400);
          audioContext.resume().then(() => StayAlive.play()).then(() => drawform()).catch(error => {WIP(); setTimeout(() => {Warning.textContent = `Algo deu errado: ${error}`}, 4)});
       }
-      let m = 0;
+      let BTofAccess = 0;
+      let BTofSelector = 0;
       
+      //saindo do teclado pro mouse
       Array.from(mainButtonsBG).forEach((BGs) => {
          BGs.addEventListener('mouseenter', () => {
             mouseOnMainMenuButtons = true;
-         m = 0;
+         BTofAccess = 0;
          AccessBT1.className = 'mainButtonsBG';
          AccessBT2.className = 'mainButtonsBG';
          AccessBT3.className = 'mainButtonsBG';
@@ -733,32 +749,45 @@
             showCurrent.style.color = 'white'}, 400);}}, 1000);
          });
       });
-      /* primeira tela */
+
+      //saindo do teclado pro mouse - configurações
+      Array.from(VAR1Selection).forEach((V1Buttons) => {
+        V1Buttons.addEventListener('mouseenter', () => {
+        BTofSelector = 0;
+        SelectorBT1.className = 'usualButtonVAR1';
+        SelectorBT2.className = 'usualButtonVAR1';
+        SelectorBT3.className = 'usualButtonVAR1';
+      })});
+
+      /* funções globais de subir e descer em menus */
       function goUpwards() {
+
+        // essa parte é a do primeiro menu
+        if (!Settings_onScreen && portActivated && !SM_onScreen) {
          ButtonSoundHandle(HoverSFX);
-         m++
+         BTofAccess++
          AccessBT1.className = 'mainButtonsBG';
          AccessBT2.className = 'mainButtonsBG';
          AccessBT3.className = 'mainButtonsBG';
          AccessBT4.className = 'mainButtonsBG';
-         if (m === 1) {
+         if (BTofAccess === 1) {
             mainMenuBG.style.opacity = '0';
             setTimeout(() => {
             mainMenuBG.src = 'https://file.garden/aq_0Fg8cibtOL7XF/REZERO/RE-PlaceholderRemake3.png';
             mainMenuBG.style.opacity = '1'}, 400);
-         } else if (m === 2 || m === 3 || m === 4) {
+         } else if (BTofAccess === 2 || BTofAccess === 3 || BTofAccess === 4) {
             mainMenuBG.style.opacity = '0';
             setTimeout(() => {
             mainMenuBG.src = 'https://file.garden/aq_0Fg8cibtOL7XF/REZERO/RE-PlaceholderRemake2.png';
             mainMenuBG.style.opacity = '1'}, 400);
          }
-            if (m < 5) {
-         const currentPseudo = document.getElementById(`AccessBT${m}`);
-         currentPseudo.className = 'mainButtonsBG-PseudoHover';
-        showCurrent.textContent = currentPseudo.querySelector('.mainMenuButtons').dataset.tooltip} 
-         else if (m >= 5) {m = 0;
+            if (BTofAccess < 5) {
+         const CurrentBTofA = document.getElementById(`AccessBT${BTofAccess}`);
+         CurrentBTofA.className = 'mainButtonsBG-PseudoHover';
+        showCurrent.textContent = CurrentBTofA.querySelector('.mainMenuButtons').dataset.tooltip} 
+         else if (BTofAccess >= 5) {BTofAccess = 0;
          setTimeout(() => {
-                if (m === 0 && showCurrent.textContent !== 'PORTFÓLIO'){
+                if (BTofAccess === 0 && showCurrent.textContent !== 'PORTFÓLIO'){
                     showCurrent.style.color = 'transparent';
                     showCurrent.style.textShadow = 'none';
                     mainMenuBG.style.opacity = '0';
@@ -768,31 +797,48 @@
             showCurrent.style.textShadow = '2px 0px black, -2px 0px black, 0px 2px black, 0px -2px black';
             showCurrent.style.color = 'white'}, 400);}}, 1000);}}
 
+            //essa parte é a das configurações
+        
+            else if (Settings_onScreen && SelectorSettings.style.opacity === '1') {
+             BTofSelector++;
+             SelectorBT1.className = 'usualButtonVAR1';
+             SelectorBT2.className = 'usualButtonVAR1';
+             SelectorBT3.className = 'usualButtonVAR1';
+             if (BTofSelector < 4) {
+                const CurrentBTofSelect = document.getElementById(`SelectorBT${BTofSelector}`);
+                CurrentBTofSelect.className = 'usualButtonVAR1-PseudoHover';
+             }else if (BTofSelector >= 4) {BTofSelector = 0;}
+            }
+        }
+
       function goDownwards() {
+
+        // essa parte é a do primeiro menu
+        if (!Settings_onScreen && portActivated && !SM_onScreen) {
         ButtonSoundHandle(HoverSFX);
-         m--
+         BTofAccess--
          AccessBT1.className = 'mainButtonsBG';
          AccessBT2.className = 'mainButtonsBG';
          AccessBT3.className = 'mainButtonsBG';
          AccessBT4.className = 'mainButtonsBG';
-         if (m === 1) {
+         if (BTofAccess === 1) {
             mainMenuBG.style.opacity = '0';
             setTimeout(() => {
             mainMenuBG.src = 'https://file.garden/aq_0Fg8cibtOL7XF/REZERO/RE-PlaceholderRemake3.png';
             mainMenuBG.style.opacity = '1'}, 400);
-         } else if (m === 2 || m === 3 || m === 4) {
+         } else if (BTofAccess === 2 || BTofAccess === 3 || BTofAccess === 4) {
             mainMenuBG.style.opacity = '0';
             setTimeout(() => {
             mainMenuBG.src = 'https://file.garden/aq_0Fg8cibtOL7XF/REZERO/RE-PlaceholderRemake2.png';
             mainMenuBG.style.opacity = '1'}, 400);
          }
-            if (m > 0) {
-         const currentPseudo = document.getElementById(`AccessBT${m}`);
-         currentPseudo.className = 'mainButtonsBG-PseudoHover';
-        showCurrent.textContent = currentPseudo.querySelector('.mainMenuButtons').dataset.tooltip} 
-         else if (m <= 0) {m = 5;
+            if (BTofAccess > 0) {
+         const CurrentBTofA = document.getElementById(`AccessBT${BTofAccess}`);
+         CurrentBTofA.className = 'mainButtonsBG-PseudoHover';
+        showCurrent.textContent = CurrentBTofA.querySelector('.mainMenuButtons').dataset.tooltip} 
+         else if (BTofAccess <= 0) {BTofAccess = 5;
         setTimeout(() => {
-                if (m === 5 && showCurrent.textContent !== 'PORTFÓLIO') {
+                if (BTofAccess === 5 && showCurrent.textContent !== 'PORTFÓLIO') {
                     showCurrent.style.color = 'transparent';
                     showCurrent.style.textShadow = 'none';
                     mainMenuBG.style.opacity = '0';
@@ -801,42 +847,67 @@
             mainMenuBG.style.opacity = '1';
             showCurrent.style.textShadow = '2px 0px black, -2px 0px black, 0px 2px black, 0px -2px black';
             showCurrent.style.color = 'white'}, 400);}}, 1000);}}
+        
+            //essa parte é a das configurações
+        
+            else if (Settings_onScreen && SelectorSettings.style.opacity === '1') {
+             BTofSelector--;
+             SelectorBT1.className = 'usualButtonVAR1';
+             SelectorBT2.className = 'usualButtonVAR1';
+             SelectorBT3.className = 'usualButtonVAR1';
+             if (BTofSelector > 0) {
+                const CurrentBTofSelect = document.getElementById(`SelectorBT${BTofSelector}`);
+                CurrentBTofSelect.className = 'usualButtonVAR1-PseudoHover';
+             }else if (BTofSelector <= 4) {BTofSelector = 4;}
+            }
+        }
+
+            /* event listeners de teclado */
 
       addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowDown' && !SM_onScreen && portActivated && !Settings_onScreen) {
+        if (e.key === 'ArrowDown' && portActivated) {
             if (!mouseOnMainMenuButtons) {
-            e.preventDefault();
             goUpwards();} else {
              WIP(); setTimeout(() => {Warning.textContent = 'Seu mouse está no caminho!'}, 4);
             }}
 
-        else if (e.key === 'ArrowUp' && !SM_onScreen && portActivated && !Settings_onScreen) { /* nota pra mim mesmo, lembra de adicionar mais condicionais quando for necessario */
+        else if (e.key === 'ArrowUp' && portActivated) {
             if (!mouseOnMainMenuButtons) {
-            e.preventDefault();
             goDownwards();} else {
              WIP(); setTimeout(() => {Warning.textContent = 'Seu mouse está no caminho!'}, 4);
             }
         }
 
-        else if (e.key === 'Enter' && !SM_onScreen && !Settings_onScreen) {
+        else if (e.key === 'Enter') {
+            if (!portActivated) {SFUclose();}
             if (!mouseOnMainMenuButtons) {
             e.preventDefault();
-            if (portActivated) {
-            const currentPseudo = document.getElementById(`AccessBT${m}`);
-            currentPseudo.click();
-            currentPseudo.className = 'mainButtonsBG-PseudoActive';
-            setTimeout(() => {
-                currentPseudo.className = 'mainButtonsBG-PseudoHover';
-            }, 70);
-            if (m === 4) {setTimeout(() => {WIP(); Warning.textContent = 'Não';}, 4);}
-            else {SFUclose();}} else {
+            if (portActivated && !Settings_onScreen && !SM_onScreen) {
+            const CurrentBTofA = document.getElementById(`AccessBT${BTofAccess}`);
+            CurrentBTofA.click();
+            CurrentBTofA.className = 'mainButtonsBG-PseudoActive';
+            setTimeout(() => {CurrentBTofA.className = 'mainButtonsBG-PseudoHover';}, 70);
+             if (BTofAccess === 4) {setTimeout(() => {WIP(); Warning.textContent = 'Não';}, 4);} }
+            
+            else if (Settings_onScreen && SelectorSettings.style.opacity === '1') {
+             const CurrentBTofSelect = document.getElementById(`SelectorBT${BTofSelector}`);
+             CurrentBTofSelect.click();
+             CurrentBTofSelect.className = 'usualButtonVAR1-PseudoActive';
+             setTimeout(() => {CurrentBTofSelect.className = 'usualButtonVAR1-PseudoHover'}, 70);
+            }}
+
+            else {
              WIP(); setTimeout(() => {Warning.textContent = 'Seu mouse está no caminho!'}, 4);}
-            }
+            
 
         } else if (e.key === 'X' || e.key === 'x' || e.key === 'Backspace') {
-            e.preventDefault();
-            if (Settings.style.opacity !== '0') {SettingsClose();}
-            else if (SobreMimPopUp.style.width !== '0%') {SMclose();}
+            if (Settings.style.opacity !== '0') {
+                e.preventDefault();
+                if (SelectorSettings.style.opacity !== '1') {
+                    returnToSelector();
+                } else {SettingsClose();}
+            }
+            else if (SobreMimPopUp.style.width !== '0%') {e.preventDefault(); SMclose();}
         }
       });
 
@@ -886,6 +957,7 @@
         ButtonSoundHandle(SelectSFX);
         Settings.style.display = 'block';
         setTimeout(() => {
+            SelectorSettings.style.opacity = '1';
             Settings.style.opacity = '1';
         }, 1);
        }

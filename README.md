@@ -56,3 +56,9 @@ Eu:
  - renomeei a aba de Tela para Estilos (vai ter mais coisa nela);
  - Sobre Mim agora é transparente (pode desabilitar nas configurações);
  - deixei o menu de configurações um pouco mais bonito.
+\
+-# Update do mesmo dia, 17:37
+ - abas das configurações agora podem ser navegadas com teclado, assim como no menu;
+ - refatoração de codigo relacionado ao teclado;
+ - nova tecla C (abre configurações);
+ - se estiver no celular, seus menus são automaticamente alterados para opaco (transparente não funciona mt bem em alguns celulares).

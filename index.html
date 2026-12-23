@@ -709,9 +709,9 @@
             transparentToggle.click();
             transparentToggle.style.opacity = '0.5';
             transparentToggle.style.pointerEvents = 'none';
-            DisabledText1.textContent = !isFirefox && isMobile? 'Configuração não funciona adequadamente fora do computador.' : {};
-            DisabledText1.textContent = isFirefox && !isMobile? 'Configuração não funciona adequadamente no Firefox.' : {};
-            DisabledText1.textContent = isFirefox && isMobile? 'Configuração não funciona adequadamente fora do computador, e nem no Firefox.' : {};
+            if (!isFirefox && isMobile) DisabledText1.textContent = 'Essa configuração não funciona adequadamente fora do Computador.';
+            if (isFirefox && !isMobile) DisabledText1.textContent = 'Essa configuração não funciona adequadamente no Firefox.';
+            if (isFirefox && isMobile) DisabledText1.textContent = 'Essa configuração não funciona adequadamente fora do Computador, nem no Firefox.';
         }
       }, 1);
      

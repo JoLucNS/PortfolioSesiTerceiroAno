@@ -706,14 +706,15 @@
 
       setTimeout(() => {
         if (isMobile || isFirefox) {
-            transparentToggle.click();
+            setTimeout(() => {
+            transparentToggleCall();}, 100)
             transparentToggle.style.opacity = '0.5';
             transparentToggle.style.pointerEvents = 'none';
             if (!isFirefox && isMobile) DisabledText1.textContent = 'Essa configuração não funciona adequadamente fora do Computador.';
             if (isFirefox && !isMobile) DisabledText1.textContent = 'Essa configuração não funciona adequadamente no Firefox.';
             if (isFirefox && isMobile) DisabledText1.textContent = 'Essa configuração não funciona adequadamente fora do Computador, nem no Firefox.';
         }
-      }, 1);
+      }, 1000);
      
       
       /* nome longo kkkkkk mas plmns ta na cara oq faz */

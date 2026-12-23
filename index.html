@@ -443,7 +443,6 @@
         #transparentToggle {
             cursor: pointer;
             appearance: none;
-            margin: 0px 0px;
             border-radius: 80px;
             width: 80px;
             height: 23px;
@@ -720,7 +719,10 @@
       setTimeout(() => {
         if (isMobile || isFirefox) {
             setTimeout(() => {
-            transparentToggleCall();}, 100)
+            Settings.style.backdropFilter = 'none';
+            Settings.style.mixBlendMode = 'normal';
+            SobreMimPopUp.style.backdropFilter = 'none';
+            SobreMimPopUp.style.mixBlendMode = 'normal';}, 100)
             transparentToggle.style.opacity = '0.5';
             transparentToggle.style.pointerEvents = 'none';
             if (!isFirefox && isMobile) DisabledText1.textContent = 'Essa configuração não funciona adequadamente fora do Computador.';

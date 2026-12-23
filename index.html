@@ -645,6 +645,7 @@
         <br>
         <h2>Opaco</h2>
         <input id="transparentToggle" onclick="transparentToggleCall()" type="checkbox">
+        <p id="DisabledText1"></p>
         <br></div>
     </div>
 
@@ -692,15 +693,28 @@
       const sfxSlider = document.getElementById('sfxSlider');
       const sfxValue = document.getElementById('sfxValue');
       const transparentToggle = document.getElementById('transparentToggle');
+      const DisabledText1 = document.getElementById('DisabledText1');
 
       // -- mapa tela // 
       const MapHold = document.getElementById('MapHold');
       const MapSide1 = document.getElementById('MapSide1');
       const MapSide2 = document.getElementById('MapSide2');
 
-      /* algumas variaveis */
+      /* algumas variaveis */ 
+      const isFirefox = navigator.userAgent.includes('Firefox');
       const isMobile = matchMedia('(pointer: coarse)').matches;
-      setTimeout(() => {if (isMobile) {transparentToggle.click();}}, 1);
+
+      setTimeout(() => {
+        if (isMobile || isFirefox) {
+            transparentToggle.click();
+            transparentToggle.style.opacity = '0.5';
+            transparentToggle.style.pointerEvents = 'none';
+            DisabledText1.textContent = !isFirefox && isMobile? 'Configuração não funciona adequadamente fora do computador.' : {};
+            DisabledText1.textContent = isFirefox && !isMobile? 'Configuração não funciona adequadamente no Firefox.' : {};
+            DisabledText1.textContent = isFirefox && isMobile? 'Configuração não funciona adequadamente fora do computador, e nem no Firefox.' : {};
+        }
+      }, 1);
+     
       
       /* nome longo kkkkkk mas plmns ta na cara oq faz */
       let mouseOnMainMenuButtons = false;

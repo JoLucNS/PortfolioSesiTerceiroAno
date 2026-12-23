@@ -937,13 +937,13 @@
             
 
         } else if (e.key === 'X' || e.key === 'x' || e.key === 'Backspace') {
-            if (Settings.style.opacity !== '0') {
+            if (Settings_onScreen) {
                 e.preventDefault();
                 if (SelectorSettings.style.opacity !== '1') {
                     returnToSelector();
                 } else {SettingsClose();}
             }
-          if (SobreMimPopUp.style.width !== '0%') {e.preventDefault(); SMclose();}
+          else if (SM_onScreen) {e.preventDefault(); SMclose();}
         
         } else if (e.key === 'C' || e.key === 'c') {
             Settings_onScreen? SettingsClose() : SettingsOpen();

@@ -913,7 +913,7 @@
                     returnToSelector();
                 } else {SettingsClose();}
             }
-            else if (SobreMimPopUp.style.width !== '0%') {e.preventDefault(); SMclose();}
+          if (SobreMimPopUp.style.width !== '0%') {e.preventDefault(); SMclose();}
         
         } else if (e.key === 'C' || e.key === 'c') {
             Settings_onScreen? SettingsClose() : SettingsOpen();

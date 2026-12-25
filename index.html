@@ -86,6 +86,11 @@
             margin: 10px auto;
             font-size: 18px;
         }
+        #SobreMimPopUp small, #Settings small {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            font-family: Georgia, 'Times New Roman', Times, serif;
+        }
         #SobreMimPopUp h1 {
             text-align: center;
             position: relative;
@@ -410,7 +415,7 @@
             top: 90%;
             transform: translate(-50%, -50%);
         }
-        #Settings, .Section, #transparentToggle {
+        #Settings, .Section, .ToggleButtons {
             overflow: visible;
             overflow-x: hidden;
             scrollbar-width: thin;
@@ -429,7 +434,7 @@
             background: radial-gradient(circle, rgb(32, 32, 32, 0.7), rgb(32, 32, 32, 0.8),  rgb(0, 0, 0, 0.9));
             border: 2px solid #bbbbbb;
         }
-        .Section, #transparentToggle {
+        .Section, .ToggleButtons {
             background: linear-gradient(270deg, transparent, black), rgb(32,32,32);
             box-shadow: inset 0px 0px 10px 5px black;
             text-shadow: 0px 0px 4px black, 0px 0px 3px black, 0px 0px 2px black, 0px 0px 2px black;
@@ -440,14 +445,14 @@
             opacity: inherit;
             display: inherit;
         }
-        #transparentToggle {
+        .ToggleButtons {
             cursor: pointer;
             appearance: none;
             border-radius: 80px;
             width: 80px;
             height: 23px;
         }
-        #transparentToggle::before {
+        .ToggleButtons::before {
             content: '';
             transition: all 0.2s ease;
             position: absolute;
@@ -459,11 +464,11 @@
             border-radius: 25px;
             background: white;
         }
-        #transparentToggle:checked::before {
+        .ToggleButtons:checked::before {
             left: 42px;
             box-shadow: 0px 0px 0px 1.5px black;
         }
-        #transparentToggle:checked {
+        .ToggleButtons:checked {
             box-shadow: inset 0px 0px 4px 3px black;
             background: orange;
             border: 2px orange solid;
@@ -655,10 +660,20 @@
             <br>
         <h1>ESTILOS</h1>
         <br>
-        <h2>Opaco</h2>
-        <input id="transparentToggle" onclick="transparentToggleCall()" type="checkbox">
-        <p id="DisabledText1"></p>
-        <br></div>
+        <h2>FUNDOS E CORES</h2>
+        <section class="Section">
+            <h3>Fundo Opaco</h3>
+            <small>Ative ou desative fundos opacos em menus.</small>
+        <input id="transparentToggle" class="ToggleButtons" onclick="transparentToggleCall()" type="checkbox">
+        <p id="DisabledText1"></p></section>
+        <br>
+        <h2>MOVIMENTO</h2>
+        <section class="Section">
+            <h3>Animações Rapidas</h3>
+            <small>Ative ou desative animações mais rapidas em menus.</small>
+        <input id="animationToggle" class="ToggleButtons" onclick="animationToggleCall()" type="checkbox">
+        </section>
+    </div>
     </div>
 
     <!-- mapa -->
@@ -706,6 +721,7 @@
       const sfxValue = document.getElementById('sfxValue');
       const transparentToggle = document.getElementById('transparentToggle');
       const DisabledText1 = document.getElementById('DisabledText1');
+      const animationToggle = document.getElementById('animationToggle')
 
       // -- mapa tela // 
       const MapHold = document.getElementById('MapHold');
@@ -956,17 +972,18 @@
         SM_onScreen = true;
         mainMenu.style.pointerEvents = 'none';
         ButtonSoundHandle(SelectSFX);
+        setTimeout(() => {
         SobreMimPopUp.style.width = '95%';
-        SobreMimPopUp.style.height = '95%';
+        SobreMimPopUp.style.height = '95%';}, 1);
         SobreMimPopUp.style.display = 'block';
-        SobreMimPopUp.style.animation = 'open 0.7s ease';
+        if (animationSlow) SobreMimPopUp.style.animation = 'open 0.7s ease'
        }
        function SMclose() {
         ButtonSoundHandle(CloseSFX);
         SobreMimPopUp.style.borderRadius = '20px';
         SobreMimPopUp.style.width = '0%';
         SobreMimPopUp.style.height = '0%';
-        SobreMimPopUp.style.animation = 'close 0.7s ease';
+        if (animationsSlow) SobreMimPopUp.style.animation = 'close 0.7s ease';
         setTimeout(() => {
             SobreMimPopUp.style.display = 'none';
             mainMenu.style.pointerEvents = 'auto';
@@ -1085,6 +1102,28 @@
             SobreMimPopUp.style.mixBlendMode = 'screen';
         }
        }
+         
+       let animationsSlow = true;
+
+       function animationToggleCall() {
+        if (animationToggle.checked) {
+            ButtonSoundHandle(ZoomInSFX);
+            animationsSlow = false;
+            SobreMimPopUp.style.width = '0%';
+            SobreMimPopUp.style.height = '0%';
+
+            SobreMimPopUp.style.transition = 'all 0.15s ease';
+            Settings.style.transition = 'all 0.15s ease';
+            MapHold.style.transition = 'all 0.15s ease';
+        } else {
+            ButtonSoundHandle(ZoomOutSFX);
+            animationsSlow = true;
+
+            SobreMimPopUp.style.transition = 'all 0.4s ease';
+            Settings.style.transition = 'all 0.4s ease';
+            MapHold.style.transition = 'all 0.4s ease';
+        }
+       }
 
        /* função temporaria pra alguns botões quando algo nao estiver pronto ainda */
 
@@ -1106,7 +1145,7 @@
         ButtonSoundHandle(WarningSFX)
         Warning.style.display = 'block';
         setTimeout(() => {
-            Warning.textContent.length >=30? wait=10000 : wait=4000;
+            Warning.textContent.length >=35? wait=10000 : wait=4000;
             Warning.style.opacity = '1';
             Warning.style.transform = 'translate(-50%, -50%)';
             setTimeout(() => {
